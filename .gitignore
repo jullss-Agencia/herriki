@@ -1,0 +1,2 @@
+# Enlace a los módulos globales, creado solo para ejecutar tools/smoke.mjs
+node_modules

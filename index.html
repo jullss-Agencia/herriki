@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1a2b">
+<meta name="description" content="App de estudio para el PER (Patrón de Embarcación de Recreo): teoría de las 11 unidades y más de 500 preguntas tipo test.">
+<title>PER · App de estudio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚓</text></svg>">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brandwrap">
+    <button class="brand" data-go="home" type="button">
+      <span class="brand-mark" aria-hidden="true">⚓</span>
+      <span class="brand-text"><b>PER</b><small>Patrón de Embarcación de Recreo</small></span>
+    </button>
+    <button class="theme-toggle" id="themeToggle" type="button" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
+  </div>
+  <nav class="topnav" id="topnav">
+    <button type="button" data-go="home">Inicio</button>
+    <button type="button" data-go="temario">Teoría</button>
+    <button type="button" data-go="tests">Tests</button>
+    <button type="button" data-go="examen">Examen</button>
+    <button type="button" data-go="progreso">Progreso</button>
+  </nav>
+</header>
+
+<main id="view" class="view"></main>
+
+<footer class="footer">
+  <p>Material de estudio no oficial, elaborado siguiendo el temario del PER del <b>RD 875/2014</b>. Verifica siempre la normativa vigente antes del examen.</p>
+</footer>
+
+<!-- Contenido -->
+<script src="assets/js/theory.js"></script>
+<script src="assets/js/questions/ut01-nomenclatura.js"></script>
+<script src="assets/js/questions/ut02-amarre-fondeo.js"></script>
+<script src="assets/js/questions/ut03-seguridad.js"></script>
+<script src="assets/js/questions/ut04-legislacion.js"></script>
+<script src="assets/js/questions/ut05-balizamiento.js"></script>
+<script src="assets/js/questions/ut06-ripa.js"></script>
+<script src="assets/js/questions/ut07-maniobra.js"></script>
+<script src="assets/js/questions/ut08-emergencias.js"></script>
+<script src="assets/js/questions/ut09-meteorologia.js"></script>
+<script src="assets/js/questions/ut10-teoria-navegacion.js"></script>
+<script src="assets/js/questions/ut11-carta.js"></script>
+<!-- Aplicación -->
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>
