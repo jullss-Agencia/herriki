@@ -1,0 +1,276 @@
+<div class="app">
+
+  <!-- ===================== Cabecera ===================== -->
+  <header class="topbar" id="topbar">
+    <button class="icon-btn hidden" id="btnBack" aria-label="Volver">‹</button>
+    <h1 id="title">Batería CVE</h1>
+    <span class="timer hidden" id="timer" aria-live="off"></span>
+    <button class="icon-btn hidden" id="btnMark" aria-label="Marcar pregunta" aria-pressed="false">☆</button>
+    <button class="icon-btn" id="btnTheme" aria-label="Cambiar tema">◐</button>
+  </header>
+
+  <!-- ===================== Inicio ===================== -->
+  <main id="v-home">
+    <section class="hero">
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="10"></circle>
+          <circle class="bar" id="ringBar" cx="50" cy="50" r="42" fill="none" stroke-width="10"
+                  stroke-dasharray="0 264"></circle>
+        </svg>
+        <div class="ring-label"><b id="ringPct">0%</b><span>dominado</span></div>
+      </div>
+      <div class="hero-text">
+        <h2>Conductor/a de Vehículos de Emergencias</h2>
+        <p id="heroSub">200 preguntas · parte específica</p>
+      </div>
+    </section>
+
+    <div class="kpis">
+      <div class="kpi ok"><b id="kOk">0</b><span>aciertos</span></div>
+      <div class="kpi ko"><b id="kKo">0</b><span>fallos</span></div>
+      <div class="kpi"><b id="kPct">—</b><span>acierto</span></div>
+    </div>
+
+    <h3 class="section">Practicar</h3>
+    <div class="modes">
+      <button class="mode primary hidden" id="mResume">
+        <span class="emo">▶</span>
+        <span class="mode-body"><b>Continuar</b><span id="resumeSub">Retomar donde lo dejaste</span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mode" data-mode="estudio">
+        <span class="emo">📚</span>
+        <span class="mode-body"><b>Estudiar las 200</b><span>Corrección inmediata, a tu ritmo</span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mode" data-mode="test">
+        <span class="emo">🎯</span>
+        <span class="mode-body"><b>Test rápido</b><span id="testSub">20 preguntas al azar, con corrección</span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mode" data-mode="examen">
+        <span class="emo">⏱️</span>
+        <span class="mode-body"><b>Simulacro de examen</b><span id="examSub">50 preguntas · 50 min · sin ayudas</span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mode" data-mode="falladas" id="mFail">
+        <span class="emo">🔁</span>
+        <span class="mode-body"><b>Repasar falladas</b><span>Las que fallaste la última vez</span></span>
+        <span class="badge warn" id="nFail">0</span>
+      </button>
+      <button class="mode" data-mode="marcadas" id="mMark">
+        <span class="emo">⭐</span>
+        <span class="mode-body"><b>Marcadas</b><span>Tus preguntas guardadas</span></span>
+        <span class="badge" id="nMark">0</span>
+      </button>
+      <button class="mode" data-mode="nuevas" id="mNew">
+        <span class="emo">🆕</span>
+        <span class="mode-body"><b>Sin responder</b><span>Las que aún no has visto</span></span>
+        <span class="badge" id="nNew">200</span>
+      </button>
+    </div>
+
+    <h3 class="section">Por temas</h3>
+    <div class="tema-list" id="temaList"></div>
+
+    <footer class="credits">
+      Preguntas y respuestas extraídas de la batería oficial en PDF.<br>
+      El progreso se guarda en este dispositivo.
+    </footer>
+  </main>
+
+  <!-- ===================== Quiz ===================== -->
+  <main id="v-quiz" class="hidden">
+    <div class="progress"><i id="qProgress" style="width:0%"></i></div>
+    <div class="q-meta">
+      <span class="chip num" id="qNum">Nº 1</span>
+      <span class="chip" id="qTema"></span>
+    </div>
+    <h2 class="q-text" id="qText"></h2>
+    <div class="options" id="qOptions"></div>
+    <div class="feedback hidden" id="qFeedback" role="status" aria-live="polite"></div>
+  </main>
+
+  <div class="quizbar hidden" id="quizbar">
+    <div class="quizbar-inner">
+      <button class="btn narrow ghost" id="btnPrev" aria-label="Pregunta anterior">‹</button>
+      <button class="btn fill" id="btnNext">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- ===================== Resultados ===================== -->
+  <main id="v-result" class="hidden">
+    <section class="score">
+      <div class="big" id="rBig">0%</div>
+      <div class="verdict" id="rVerdict"></div>
+      <div class="detail" id="rDetail"></div>
+    </section>
+    <div class="modes" style="margin-bottom:18px">
+      <button class="mode primary" id="rRetryFail">
+        <span class="emo">🔁</span>
+        <span class="mode-body"><b>Repasar los fallos</b><span id="rRetrySub"></span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mode" id="rRepeat">
+        <span class="emo">↻</span>
+        <span class="mode-body"><b>Repetir este test</b><span>Mismo modo, preguntas nuevas</span></span>
+        <span class="chev">›</span>
+      </button>
+    </div>
+    <h3 class="section" id="rReviewTitle">Revisión</h3>
+    <div class="review" id="rReview"></div>
+  </main>
+
+  <!-- ===================== Listado ===================== -->
+  <main id="v-list" class="hidden">
+    <div class="search">
+      <span aria-hidden="true">🔍</span>
+      <input type="search" id="qSearch" placeholder="Buscar en las 200 preguntas…"
+             autocomplete="off" aria-label="Buscar preguntas">
+    </div>
+    <div class="filters" id="listFilters"></div>
+    <p class="chip" id="listCount" style="display:inline-block;margin-bottom:10px"></p>
+    <div class="qlist" id="qList"></div>
+  </main>
+
+  <!-- ===================== Progreso ===================== -->
+  <main id="v-stats" class="hidden">
+    <section class="hero">
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="10"></circle>
+          <circle class="bar" id="ringBar2" cx="50" cy="50" r="42" fill="none" stroke-width="10"
+                  stroke-dasharray="0 264"></circle>
+        </svg>
+        <div class="ring-label"><b id="ringPct2">0%</b><span>dominado</span></div>
+      </div>
+      <div class="hero-text">
+        <h2 id="statHead">Aún sin datos</h2>
+        <p id="statSub">Empieza un test para ver tu progreso</p>
+      </div>
+    </section>
+
+    <div class="kpis">
+      <div class="kpi"><b id="sSeen">0</b><span>vistas</span></div>
+      <div class="kpi ok"><b id="sOk">0</b><span>dominadas</span></div>
+      <div class="kpi ko"><b id="sKo">0</b><span>falladas</span></div>
+    </div>
+
+    <h3 class="section">Dominio por tema</h3>
+    <div class="tema-list" id="statTemas"></div>
+
+    <h3 class="section">Historial de tests</h3>
+    <div class="review" id="history"></div>
+  </main>
+
+  <!-- ===================== Ajustes ===================== -->
+  <main id="v-settings" class="hidden">
+    <h3 class="section">Apariencia</h3>
+    <div class="setting">
+      <div class="setting-body"><b>Tema</b><span>Claro, oscuro o el del sistema</span></div>
+      <div class="seg" id="segTheme">
+        <button data-theme="auto" aria-pressed="true">Auto</button>
+        <button data-theme="light" aria-pressed="false">Claro</button>
+        <button data-theme="dark" aria-pressed="false">Oscuro</button>
+      </div>
+    </div>
+
+    <h3 class="section">Práctica</h3>
+    <div class="setting">
+      <div class="setting-body"><b>Barajar respuestas</b><span>Evita memorizar la posición</span></div>
+      <button class="switch" id="swShuffleOpts" role="switch" aria-checked="false"
+              aria-label="Barajar respuestas"></button>
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Barajar preguntas</b><span>También en «Estudiar las 200»</span></div>
+      <button class="switch" id="swShuffleQs" role="switch" aria-checked="false"
+              aria-label="Barajar preguntas"></button>
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Avance automático</b><span>Pasa sola tras acertar</span></div>
+      <button class="switch" id="swAuto" role="switch" aria-checked="false"
+              aria-label="Avance automático"></button>
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Vibración</b><span>Aviso háptico al fallar</span></div>
+      <button class="switch" id="swVibrate" role="switch" aria-checked="true"
+              aria-label="Vibración"></button>
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Preguntas del test rápido</b><span>Cuántas entran en cada test</span></div>
+      <div class="numfield">
+        <button data-num="test" data-delta="-5" aria-label="Menos preguntas">−</button>
+        <b id="numTest">20</b>
+        <button data-num="test" data-delta="5" aria-label="Más preguntas">+</button>
+      </div>
+    </div>
+
+    <h3 class="section">Simulacro de examen</h3>
+    <div class="setting">
+      <div class="setting-body"><b>Preguntas</b><span>Longitud del simulacro</span></div>
+      <div class="numfield">
+        <button data-num="examN" data-delta="-10" aria-label="Menos preguntas">−</button>
+        <b id="numExamN">50</b>
+        <button data-num="examN" data-delta="10" aria-label="Más preguntas">+</button>
+      </div>
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Minutos</b><span>Tiempo límite</span></div>
+      <div class="numfield">
+        <button data-num="examMin" data-delta="-5" aria-label="Menos minutos">−</button>
+        <b id="numExamMin">50</b>
+        <button data-num="examMin" data-delta="5" aria-label="Más minutos">+</button>
+      </div>
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Aprobado a partir de</b><span>Porcentaje para superar el simulacro</span></div>
+      <div class="numfield">
+        <button data-num="pass" data-delta="-5" aria-label="Bajar el listón">−</button>
+        <b id="numPass">50</b>
+        <button data-num="pass" data-delta="5" aria-label="Subir el listón">+</button>
+      </div>
+    </div>
+
+    <h3 class="section">Datos</h3>
+    <div class="setting">
+      <div class="setting-body"><b>Copia de seguridad</b><span>Descarga tu progreso en un archivo</span></div>
+      <button class="btn" id="btnExport" style="flex:none;width:auto">Exportar</button>
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Restaurar</b><span>Carga un archivo exportado antes</span></div>
+      <button class="btn" id="btnImport" style="flex:none;width:auto">Importar</button>
+      <input type="file" id="fileImport" accept="application/json,.json" class="sr-only">
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Borrar progreso</b><span>Aciertos, fallos, marcadas e historial</span></div>
+      <button class="btn danger" id="btnReset" style="flex:none;width:auto">Borrar</button>
+    </div>
+
+    <footer class="credits">
+      Batería CVE · app de estudio sin conexión<br>
+      <span id="verLine"></span>
+    </footer>
+  </main>
+
+  <!-- ===================== Navegación ===================== -->
+  <nav class="tabbar" id="tabbar">
+    <button class="tab" data-view="home" aria-current="page"><span class="ic">🏠</span>Inicio</button>
+    <button class="tab" data-view="list"><span class="ic">📋</span>Preguntas</button>
+    <button class="tab" data-view="stats"><span class="ic">📈</span>Progreso</button>
+    <button class="tab" data-view="settings"><span class="ic">⚙️</span>Ajustes</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="confirmDlg">
+    <div class="dlg-body">
+      <h4 id="dlgTitle">¿Seguro?</h4>
+      <p id="dlgText"></p>
+    </div>
+    <div class="dlg-actions">
+      <button class="btn ghost" id="dlgNo">Cancelar</button>
+      <button class="btn fill" id="dlgYes">Aceptar</button>
+    </div>
+  </dialog>
+</div>

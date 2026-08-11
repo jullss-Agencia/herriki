@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Batería CVE">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <!-- cruz de emergencias -->
+  <path d="M212 96h88v116h116v88H300v116h-88V300H96v-88h116z" fill="#fff" opacity=".16"/>
+  <!-- marca de verificación -->
+  <path d="M146 268l70 70 150-158" fill="none" stroke="#fff" stroke-width="46"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

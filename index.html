@@ -1,0 +1,1901 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Batería CVE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Batería CVE · Conductor/a de Vehículos de Emergencias</title>
+<meta name="description" content="App de estudio de la batería de 200 preguntas de la parte específica de Conductor/a de Vehículos de Emergencias.">
+<meta name="color-scheme" content="light dark">
+<style>
+/* ==========================================================================
+   Batería CVE — hoja de estilos
+   Móvil primero. Sin dependencias externas.
+   ========================================================================== */
+
+/* --- Tokens: modo claro (definición base y completa) --------------------- */
+:root {
+  --bg: #f2f4f7;
+  --bg-grad: radial-gradient(1200px 600px at 50% -200px, #dbe4ff 0%, transparent 70%);
+  --surface: #ffffff;
+  --surface-2: #eceff4;
+  --surface-3: #e2e7ef;
+  --text: #131722;
+  --text-dim: #58607080;
+  --text-muted: #596070;
+  --border: #dde2ea;
+  --border-strong: #c6cedb;
+
+  --primary: #1d4ed8;
+  --primary-soft: #e0e8ff;
+  --primary-ink: #ffffff;
+  --accent: #b45309;
+  --accent-soft: #fef3c7;
+
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-border: #86efac;
+  --ko: #b91c1c;
+  --ko-bg: #fee2e2;
+  --ko-border: #fca5a5;
+
+  --shadow-1: 0 1px 2px rgb(16 24 40 / .06), 0 1px 3px rgb(16 24 40 / .10);
+  --shadow-2: 0 4px 16px rgb(16 24 40 / .10);
+  --radius: 14px;
+  --radius-lg: 20px;
+  --tap: 48px;
+}
+
+/* --- Tokens: modo oscuro ------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117;
+    --bg-grad: radial-gradient(1200px 600px at 50% -200px, #16233f 0%, transparent 70%);
+    --surface: #161c26;
+    --surface-2: #1e2530;
+    --surface-3: #29313d;
+    --text: #e7ebf2;
+    --text-dim: #93a0b180;
+    --text-muted: #9aa6b6;
+    --border: #2a323e;
+    --border-strong: #3a4453;
+
+    --primary: #6f9bff;
+    --primary-soft: #17233c;
+    --primary-ink: #0a1020;
+    --accent: #fbbf24;
+    --accent-soft: #34290d;
+
+    --ok: #4ade80;
+    --ok-bg: #102a1b;
+    --ok-border: #1f6b3a;
+    --ko: #f87171;
+    --ko-bg: #2e1518;
+    --ko-border: #7f2b2b;
+
+    --shadow-1: 0 1px 2px rgb(0 0 0 / .4);
+    --shadow-2: 0 6px 20px rgb(0 0 0 / .45);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d1117;
+  --bg-grad: radial-gradient(1200px 600px at 50% -200px, #16233f 0%, transparent 70%);
+  --surface: #161c26;
+  --surface-2: #1e2530;
+  --surface-3: #29313d;
+  --text: #e7ebf2;
+  --text-dim: #93a0b180;
+  --text-muted: #9aa6b6;
+  --border: #2a323e;
+  --border-strong: #3a4453;
+
+  --primary: #6f9bff;
+  --primary-soft: #17233c;
+  --primary-ink: #0a1020;
+  --accent: #fbbf24;
+  --accent-soft: #34290d;
+
+  --ok: #4ade80;
+  --ok-bg: #102a1b;
+  --ok-border: #1f6b3a;
+  --ko: #f87171;
+  --ko-bg: #2e1518;
+  --ko-border: #7f2b2b;
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .4);
+  --shadow-2: 0 6px 20px rgb(0 0 0 / .45);
+}
+
+/* --- Base ---------------------------------------------------------------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.app {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 16px calc(96px + env(safe-area-inset-bottom));
+  min-height: 100dvh;
+}
+
+.hidden { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* --- Cabecera ------------------------------------------------------------ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: calc(8px + env(safe-area-inset-top)) 0 8px;
+  margin: 0 -16px;
+  padding-left: 16px;
+  padding-right: 16px;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid transparent;
+}
+.topbar.is-stuck { border-bottom-color: var(--border); }
+
+.topbar h1 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  flex: none;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+}
+.icon-btn:hover { background: var(--surface-2); }
+.icon-btn[aria-pressed="true"] { color: var(--accent); }
+
+/* --- Portada ------------------------------------------------------------- */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-1);
+  margin-bottom: 18px;
+}
+.hero-text { min-width: 0; }
+.hero-text h2 {
+  margin: 0 0 2px;
+  font-size: 18px;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+.hero-text p { margin: 0; color: var(--text-muted); font-size: 14px; }
+
+.ring { flex: none; width: 92px; height: 92px; position: relative; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .track { stroke: var(--surface-3); }
+.ring .bar { stroke: var(--primary); stroke-linecap: round; transition: stroke-dasharray .6s ease; }
+.ring-label {
+  position: absolute; inset: 0;
+  display: grid; place-content: center; text-align: center;
+}
+.ring-label b { font-size: 22px; letter-spacing: -.03em; display: block; line-height: 1; }
+.ring-label span { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 10px;
+  text-align: center;
+  box-shadow: var(--shadow-1);
+}
+.kpi b { display: block; font-size: 20px; letter-spacing: -.02em; line-height: 1.2; }
+.kpi span { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
+.kpi.ok b { color: var(--ok); }
+.kpi.ko b { color: var(--ko); }
+
+h3.section {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text-muted);
+  margin: 22px 2px 10px;
+  font-weight: 700;
+}
+
+/* --- Tarjetas de modo ---------------------------------------------------- */
+.modes { display: grid; gap: 10px; }
+
+.mode {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  min-height: 68px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  transition: transform .12s ease, border-color .12s ease;
+}
+.mode:active { transform: scale(.985); }
+.mode:hover { border-color: var(--border-strong); }
+.mode .emo {
+  flex: none;
+  width: 42px; height: 42px;
+  display: grid; place-content: center;
+  font-size: 21px;
+  background: var(--surface-2);
+  border-radius: 12px;
+}
+.mode-body { flex: 1; min-width: 0; }
+.mode-body b { display: block; font-size: 16px; letter-spacing: -.01em; }
+.mode-body span { display: block; font-size: 13px; color: var(--text-muted); }
+.mode .chev { flex: none; color: var(--text-muted); font-size: 18px; }
+.mode.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+}
+.mode.primary .emo { background: rgb(255 255 255 / .18); }
+.mode.primary .mode-body span,
+.mode.primary .chev { color: var(--primary-ink); opacity: .8; }
+.mode:disabled { opacity: .45; cursor: not-allowed; }
+
+.badge {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.badge.warn { background: var(--ko-bg); color: var(--ko); }
+
+/* --- Temas --------------------------------------------------------------- */
+.tema-list { display: grid; gap: 8px; }
+.tema-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.tema-row:active { transform: scale(.99); }
+.tema-main { flex: 1; min-width: 0; }
+.tema-main b { display: block; font-size: 14.5px; font-weight: 650; }
+.tema-meter {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.tema-meter i {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+  border-radius: 999px;
+  transition: width .4s ease;
+}
+.tema-pct { flex: none; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* --- Quiz ---------------------------------------------------------------- */
+.progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+  margin: 4px 0 16px;
+}
+.progress i {
+  display: block; height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width .3s ease;
+}
+
+.q-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.chip {
+  font-size: 11.5px;
+  font-weight: 650;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+.chip.num { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+
+.q-text {
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 620;
+  letter-spacing: -.015em;
+  margin: 0 0 18px;
+}
+
+.options { display: grid; gap: 10px; }
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  min-height: var(--tap);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 15.5px;
+  line-height: 1.42;
+  box-shadow: var(--shadow-1);
+  transition: border-color .15s ease, background .15s ease, transform .1s ease;
+}
+.option:active { transform: scale(.99); }
+.option:hover:not(:disabled) { border-color: var(--border-strong); }
+.option .letter {
+  flex: none;
+  width: 26px; height: 26px;
+  display: grid; place-content: center;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.option .mark { flex: none; margin-left: auto; font-size: 17px; line-height: 1.3; align-self: center; }
+.option:disabled { cursor: default; }
+
+.option.picked { border-color: var(--primary); background: var(--primary-soft); }
+.option.picked .letter { background: var(--primary); color: var(--primary-ink); border-color: transparent; }
+
+.option.correct {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--text);
+}
+.option.correct .letter { background: var(--ok); color: #fff; border-color: transparent; }
+.option.wrong {
+  border-color: var(--ko-border);
+  background: var(--ko-bg);
+}
+.option.wrong .letter { background: var(--ko); color: #fff; border-color: transparent; }
+.option.dim { opacity: .55; }
+
+.feedback {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  font-size: 14.5px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+.feedback.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+.feedback.ko { background: var(--ko-bg); color: var(--ko); border-color: var(--ko-border); }
+
+/* --- Barra inferior del quiz --------------------------------------------- */
+.quizbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 30;
+  display: flex;
+  gap: 10px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-top: 1px solid var(--border);
+}
+.quizbar > * { max-width: 680px; }
+.quizbar-inner {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.btn {
+  flex: 1;
+  min-height: var(--tap);
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15.5px;
+  font-weight: 650;
+  box-shadow: var(--shadow-1);
+  transition: transform .1s ease, opacity .15s ease;
+}
+.btn:active { transform: scale(.98); }
+.btn.fill { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.btn.ghost { background: transparent; box-shadow: none; }
+.btn.danger { color: var(--ko); border-color: var(--ko-border); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn.narrow { flex: none; width: 56px; padding: 12px 0; font-size: 19px; }
+
+/* --- Resultados ---------------------------------------------------------- */
+.score {
+  text-align: center;
+  padding: 26px 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  margin-bottom: 16px;
+}
+.score .big {
+  font-size: 52px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.score .big.pass { color: var(--ok); }
+.score .big.fail { color: var(--ko); }
+.score .verdict { font-size: 15px; font-weight: 650; }
+.score .detail { color: var(--text-muted); font-size: 14px; margin-top: 6px; }
+
+.review { display: grid; gap: 8px; }
+.review-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--ko);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.review-item.ok-item { border-left-color: var(--ok); }
+.review-item > summary {
+  padding: 12px 14px;
+  cursor: pointer;
+  font-size: 14.5px;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.review-item > summary::after {
+  content: "›";
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1.2;
+  transform: rotate(90deg);
+  transition: transform .2s ease;
+}
+.review-item[open] > summary::after { transform: rotate(-90deg); }
+.review-item > summary::-webkit-details-marker { display: none; }
+.review-item > summary .n {
+  flex: none;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  padding-top: 2px;
+  min-width: 30px;
+}
+.review-body { padding: 0 14px 14px 54px; font-size: 14px; }
+.review-body p { margin: 0 0 6px; }
+.review-body .lbl { color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.review-body .ans-ok { color: var(--ok); font-weight: 650; }
+.review-body .ans-ko { color: var(--ko); font-weight: 650; }
+
+/* --- Buscador / listado -------------------------------------------------- */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-1);
+}
+.search input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 13px 0;
+  font-size: 16px;
+  outline: none;
+  min-width: 0;
+}
+.search input::placeholder { color: var(--text-muted); }
+
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  margin: 0 -16px 6px;
+  padding-left: 16px;
+  padding-right: 16px;
+  scrollbar-width: none;
+}
+.filters::-webkit-scrollbar { display: none; }
+.filter {
+  flex: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.filter[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+}
+
+.qlist { display: grid; gap: 8px; }
+.qlist-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.qlist-item .n {
+  flex: none;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  min-width: 30px;
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.qlist-item .dot {
+  flex: none;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  margin-top: 7px;
+}
+.qlist-item .dot.ok { background: var(--ok); }
+.qlist-item .dot.ko { background: var(--ko); }
+
+.empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px 20px;
+  font-size: 15px;
+}
+.empty .emo { font-size: 34px; display: block; margin-bottom: 8px; }
+
+/* --- Ajustes ------------------------------------------------------------- */
+.setting {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+}
+.setting-body { flex: 1; min-width: 0; }
+.setting-body b { display: block; font-size: 15px; font-weight: 650; }
+.setting-body span { font-size: 13px; color: var(--text-muted); }
+
+.switch {
+  flex: none;
+  position: relative;
+  width: 50px; height: 30px;
+  border-radius: 999px;
+  border: none;
+  background: var(--surface-3);
+  transition: background .2s ease;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .3);
+  transition: transform .2s ease;
+}
+.switch[aria-checked="true"] { background: var(--primary); }
+.switch[aria-checked="true"]::after { transform: translateX(20px); }
+
+.seg {
+  display: flex;
+  flex: none;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text-muted);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-1);
+}
+
+.numfield {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 3px;
+}
+.numfield button {
+  width: 34px; height: 34px;
+  border: 0; background: transparent;
+  border-radius: 8px;
+  font-size: 18px; font-weight: 700;
+  color: var(--text);
+}
+.numfield button:hover { background: var(--surface-3); }
+.numfield b { min-width: 42px; text-align: center; font-variant-numeric: tabular-nums; font-size: 15px; }
+
+/* --- Navegación inferior ------------------------------------------------- */
+.tabbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 25;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-top: 1px solid var(--border);
+}
+.tab {
+  flex: 1;
+  max-width: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.tab .ic { font-size: 20px; line-height: 1.1; }
+.tab[aria-current="page"] { color: var(--primary); }
+
+/* --- Diálogo ------------------------------------------------------------- */
+dialog {
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 0;
+  background: var(--surface);
+  color: var(--text);
+  max-width: 340px;
+  width: calc(100% - 40px);
+  box-shadow: var(--shadow-2);
+}
+dialog::backdrop { background: rgb(0 0 0 / .5); backdrop-filter: blur(2px); }
+.dlg-body { padding: 20px 20px 8px; }
+.dlg-body h4 { margin: 0 0 6px; font-size: 17px; }
+.dlg-body p { margin: 0; color: var(--text-muted); font-size: 14px; }
+.dlg-actions { display: flex; gap: 8px; padding: 14px 20px 20px; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(20px);
+  z-index: 50;
+  background: var(--text);
+  color: var(--bg);
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--shadow-2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  max-width: calc(100% - 40px);
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.timer { font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 700; color: var(--text-muted); }
+.timer.low { color: var(--ko); }
+
+footer.credits {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 26px 10px 6px;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+@media (min-width: 560px) {
+  .q-text { font-size: 21px; }
+  .kpis { gap: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== Cabecera ===================== -->
+  <header class="topbar" id="topbar">
+    <button class="icon-btn hidden" id="btnBack" aria-label="Volver">‹</button>
+    <h1 id="title">Batería CVE</h1>
+    <span class="timer hidden" id="timer" aria-live="off"></span>
+    <button class="icon-btn hidden" id="btnMark" aria-label="Marcar pregunta" aria-pressed="false">☆</button>
+    <button class="icon-btn" id="btnTheme" aria-label="Cambiar tema">◐</button>
+  </header>
+
+  <!-- ===================== Inicio ===================== -->
+  <main id="v-home">
+    <section class="hero">
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="10"></circle>
+          <circle class="bar" id="ringBar" cx="50" cy="50" r="42" fill="none" stroke-width="10"
+                  stroke-dasharray="0 264"></circle>
+        </svg>
+        <div class="ring-label"><b id="ringPct">0%</b><span>dominado</span></div>
+      </div>
+      <div class="hero-text">
+        <h2>Conductor/a de Vehículos de Emergencias</h2>
+        <p id="heroSub">200 preguntas · parte específica</p>
+      </div>
+    </section>
+
+    <div class="kpis">
+      <div class="kpi ok"><b id="kOk">0</b><span>aciertos</span></div>
+      <div class="kpi ko"><b id="kKo">0</b><span>fallos</span></div>
+      <div class="kpi"><b id="kPct">—</b><span>acierto</span></div>
+    </div>
+
+    <h3 class="section">Practicar</h3>
+    <div class="modes">
+      <button class="mode primary hidden" id="mResume">
+        <span class="emo">▶</span>
+        <span class="mode-body"><b>Continuar</b><span id="resumeSub">Retomar donde lo dejaste</span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mode" data-mode="estudio">
+        <span class="emo">📚</span>
+        <span class="mode-body"><b>Estudiar las 200</b><span>Corrección inmediata, a tu ritmo</span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mode" data-mode="test">
+        <span class="emo">🎯</span>
+        <span class="mode-body"><b>Test rápido</b><span id="testSub">20 preguntas al azar, con corrección</span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mode" data-mode="examen">
+        <span class="emo">⏱️</span>
+        <span class="mode-body"><b>Simulacro de examen</b><span id="examSub">50 preguntas · 50 min · sin ayudas</span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mode" data-mode="falladas" id="mFail">
+        <span class="emo">🔁</span>
+        <span class="mode-body"><b>Repasar falladas</b><span>Las que fallaste la última vez</span></span>
+        <span class="badge warn" id="nFail">0</span>
+      </button>
+      <button class="mode" data-mode="marcadas" id="mMark">
+        <span class="emo">⭐</span>
+        <span class="mode-body"><b>Marcadas</b><span>Tus preguntas guardadas</span></span>
+        <span class="badge" id="nMark">0</span>
+      </button>
+      <button class="mode" data-mode="nuevas" id="mNew">
+        <span class="emo">🆕</span>
+        <span class="mode-body"><b>Sin responder</b><span>Las que aún no has visto</span></span>
+        <span class="badge" id="nNew">200</span>
+      </button>
+    </div>
+
+    <h3 class="section">Por temas</h3>
+    <div class="tema-list" id="temaList"></div>
+
+    <footer class="credits">
+      Preguntas y respuestas extraídas de la batería oficial en PDF.<br>
+      El progreso se guarda en este dispositivo.
+    </footer>
+  </main>
+
+  <!-- ===================== Quiz ===================== -->
+  <main id="v-quiz" class="hidden">
+    <div class="progress"><i id="qProgress" style="width:0%"></i></div>
+    <div class="q-meta">
+      <span class="chip num" id="qNum">Nº 1</span>
+      <span class="chip" id="qTema"></span>
+    </div>
+    <h2 class="q-text" id="qText"></h2>
+    <div class="options" id="qOptions"></div>
+    <div class="feedback hidden" id="qFeedback" role="status" aria-live="polite"></div>
+  </main>
+
+  <div class="quizbar hidden" id="quizbar">
+    <div class="quizbar-inner">
+      <button class="btn narrow ghost" id="btnPrev" aria-label="Pregunta anterior">‹</button>
+      <button class="btn fill" id="btnNext">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- ===================== Resultados ===================== -->
+  <main id="v-result" class="hidden">
+    <section class="score">
+      <div class="big" id="rBig">0%</div>
+      <div class="verdict" id="rVerdict"></div>
+      <div class="detail" id="rDetail"></div>
+    </section>
+    <div class="modes" style="margin-bottom:18px">
+      <button class="mode primary" id="rRetryFail">
+        <span class="emo">🔁</span>
+        <span class="mode-body"><b>Repasar los fallos</b><span id="rRetrySub"></span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mode" id="rRepeat">
+        <span class="emo">↻</span>
+        <span class="mode-body"><b>Repetir este test</b><span>Mismo modo, preguntas nuevas</span></span>
+        <span class="chev">›</span>
+      </button>
+    </div>
+    <h3 class="section" id="rReviewTitle">Revisión</h3>
+    <div class="review" id="rReview"></div>
+  </main>
+
+  <!-- ===================== Listado ===================== -->
+  <main id="v-list" class="hidden">
+    <div class="search">
+      <span aria-hidden="true">🔍</span>
+      <input type="search" id="qSearch" placeholder="Buscar en las 200 preguntas…"
+             autocomplete="off" aria-label="Buscar preguntas">
+    </div>
+    <div class="filters" id="listFilters"></div>
+    <p class="chip" id="listCount" style="display:inline-block;margin-bottom:10px"></p>
+    <div class="qlist" id="qList"></div>
+  </main>
+
+  <!-- ===================== Progreso ===================== -->
+  <main id="v-stats" class="hidden">
+    <section class="hero">
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="10"></circle>
+          <circle class="bar" id="ringBar2" cx="50" cy="50" r="42" fill="none" stroke-width="10"
+                  stroke-dasharray="0 264"></circle>
+        </svg>
+        <div class="ring-label"><b id="ringPct2">0%</b><span>dominado</span></div>
+      </div>
+      <div class="hero-text">
+        <h2 id="statHead">Aún sin datos</h2>
+        <p id="statSub">Empieza un test para ver tu progreso</p>
+      </div>
+    </section>
+
+    <div class="kpis">
+      <div class="kpi"><b id="sSeen">0</b><span>vistas</span></div>
+      <div class="kpi ok"><b id="sOk">0</b><span>dominadas</span></div>
+      <div class="kpi ko"><b id="sKo">0</b><span>falladas</span></div>
+    </div>
+
+    <h3 class="section">Dominio por tema</h3>
+    <div class="tema-list" id="statTemas"></div>
+
+    <h3 class="section">Historial de tests</h3>
+    <div class="review" id="history"></div>
+  </main>
+
+  <!-- ===================== Ajustes ===================== -->
+  <main id="v-settings" class="hidden">
+    <h3 class="section">Apariencia</h3>
+    <div class="setting">
+      <div class="setting-body"><b>Tema</b><span>Claro, oscuro o el del sistema</span></div>
+      <div class="seg" id="segTheme">
+        <button data-theme="auto" aria-pressed="true">Auto</button>
+        <button data-theme="light" aria-pressed="false">Claro</button>
+        <button data-theme="dark" aria-pressed="false">Oscuro</button>
+      </div>
+    </div>
+
+    <h3 class="section">Práctica</h3>
+    <div class="setting">
+      <div class="setting-body"><b>Barajar respuestas</b><span>Evita memorizar la posición</span></div>
+      <button class="switch" id="swShuffleOpts" role="switch" aria-checked="false"
+              aria-label="Barajar respuestas"></button>
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Barajar preguntas</b><span>También en «Estudiar las 200»</span></div>
+      <button class="switch" id="swShuffleQs" role="switch" aria-checked="false"
+              aria-label="Barajar preguntas"></button>
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Avance automático</b><span>Pasa sola tras acertar</span></div>
+      <button class="switch" id="swAuto" role="switch" aria-checked="false"
+              aria-label="Avance automático"></button>
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Vibración</b><span>Aviso háptico al fallar</span></div>
+      <button class="switch" id="swVibrate" role="switch" aria-checked="true"
+              aria-label="Vibración"></button>
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Preguntas del test rápido</b><span>Cuántas entran en cada test</span></div>
+      <div class="numfield">
+        <button data-num="test" data-delta="-5" aria-label="Menos preguntas">−</button>
+        <b id="numTest">20</b>
+        <button data-num="test" data-delta="5" aria-label="Más preguntas">+</button>
+      </div>
+    </div>
+
+    <h3 class="section">Simulacro de examen</h3>
+    <div class="setting">
+      <div class="setting-body"><b>Preguntas</b><span>Longitud del simulacro</span></div>
+      <div class="numfield">
+        <button data-num="examN" data-delta="-10" aria-label="Menos preguntas">−</button>
+        <b id="numExamN">50</b>
+        <button data-num="examN" data-delta="10" aria-label="Más preguntas">+</button>
+      </div>
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Minutos</b><span>Tiempo límite</span></div>
+      <div class="numfield">
+        <button data-num="examMin" data-delta="-5" aria-label="Menos minutos">−</button>
+        <b id="numExamMin">50</b>
+        <button data-num="examMin" data-delta="5" aria-label="Más minutos">+</button>
+      </div>
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Aprobado a partir de</b><span>Porcentaje para superar el simulacro</span></div>
+      <div class="numfield">
+        <button data-num="pass" data-delta="-5" aria-label="Bajar el listón">−</button>
+        <b id="numPass">50</b>
+        <button data-num="pass" data-delta="5" aria-label="Subir el listón">+</button>
+      </div>
+    </div>
+
+    <h3 class="section">Datos</h3>
+    <div class="setting">
+      <div class="setting-body"><b>Copia de seguridad</b><span>Descarga tu progreso en un archivo</span></div>
+      <button class="btn" id="btnExport" style="flex:none;width:auto">Exportar</button>
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Restaurar</b><span>Carga un archivo exportado antes</span></div>
+      <button class="btn" id="btnImport" style="flex:none;width:auto">Importar</button>
+      <input type="file" id="fileImport" accept="application/json,.json" class="sr-only">
+    </div>
+    <div class="setting">
+      <div class="setting-body"><b>Borrar progreso</b><span>Aciertos, fallos, marcadas e historial</span></div>
+      <button class="btn danger" id="btnReset" style="flex:none;width:auto">Borrar</button>
+    </div>
+
+    <footer class="credits">
+      Batería CVE · app de estudio sin conexión<br>
+      <span id="verLine"></span>
+    </footer>
+  </main>
+
+  <!-- ===================== Navegación ===================== -->
+  <nav class="tabbar" id="tabbar">
+    <button class="tab" data-view="home" aria-current="page"><span class="ic">🏠</span>Inicio</button>
+    <button class="tab" data-view="list"><span class="ic">📋</span>Preguntas</button>
+    <button class="tab" data-view="stats"><span class="ic">📈</span>Progreso</button>
+    <button class="tab" data-view="settings"><span class="ic">⚙️</span>Ajustes</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="confirmDlg">
+    <div class="dlg-body">
+      <h4 id="dlgTitle">¿Seguro?</h4>
+      <p id="dlgText"></p>
+    </div>
+    <div class="dlg-actions">
+      <button class="btn ghost" id="dlgNo">Cancelar</button>
+      <button class="btn fill" id="dlgYes">Aceptar</button>
+    </div>
+  </dialog>
+</div>
+
+<script>window.PREGUNTAS=[{"id":1,"tema":"Normativa y seguridad vial","pregunta":"Las conductas referidas a la conducción temeraria tendrán consideración de:","opciones":["Infracción muy grave.","Infracción grave.","No tendrá consideración de infracción.","Infracción leve."],"correcta":0},{"id":2,"tema":"Normativa y seguridad vial","pregunta":"¿Qué sanción podríamos cometer si arrojamos a la vía pública cualquier objeto que pueda dar lugar a la producción de incendios, según el RD 1428/2003?","opciones":["Una infracción considerada muy grave.","Una infracción considerada leve.","Una infracción considerada grave.","Una infracción considerada extremadamente grave."],"correcta":2},{"id":3,"tema":"Normativa y seguridad vial","pregunta":"Las y los agentes de la autoridad que se encargan de la vigilancia del tráfico podrán someter a las pruebas que se establezcan para la detección de las posibles intoxicaciones por alcohol.","opciones":["A cualquier persona usuaria de la vía o conductora de vehículo implicada directamente como posible responsable en un accidente de circulación.","A quienes conduzcan cualquier vehículo con síntomas evidentes, que permitan razonablemente presumir que lo hacen bajo la influencia de bebidas alcohólicas.","A las personas que, con ocasión de conducir un vehículo, sean requeridas al efecto por la autoridad dentro de los programas de controles preventivos de alcoholemia.","Todas las respuestas son verdaderas."],"correcta":3},{"id":4,"tema":"Normativa y seguridad vial","pregunta":"En los vehículos destinados al servicio de urgencia, las personas conductoras NO podrán superar la tasa de alcohol en aire espirado de:","opciones":["Alcohol en aire espirado superior a 0,15 miligramos por litro.","Alcohol en aire espirado superior a 0,3 miligramos por litro.","Alcohol en aire espirado superior a 0,25 miligramos por litro.","Alcohol en aire espirado superior a 0,50 miligramos por litro."],"correcta":0},{"id":5,"tema":"Normativa y seguridad vial","pregunta":"Las personas encargadas de señalar en cada caso concreto los lugares donde deben situarse los vehículos de servicio de urgencia, son:","opciones":["El personal sanitario del propio vehículo.","El personal bombero presente en la zona.","La autoridad autonómica o local responsable de la regulación de tráfico.","Las tres afirmaciones son falsas."],"correcta":2},{"id":6,"tema":"Normativa y seguridad vial","pregunta":"En la actuación de los equipos de los servicios de urgencias, la parada o estacionamiento:","opciones":["Deberá efectuarse de forma que no cree un nuevo peligro.","Las respuestas a) y c) son las correctas.","Donde cause menor obstáculo a la circulación.","En el lugar más cercano a la posterior actuación."],"correcta":1},{"id":7,"tema":"Sanitario y SVB","pregunta":"El cuarto eslabón de la Cadena de Supervivencia, hace referencia a una serie de acciones a realizar. ¿Cuáles son?","opciones":["Reconocimiento de la persona en parada cardiaca.","Soporte vital avanzado con el manejo de la vía aérea, fármacos y corrección de factores desencadenantes de la parada cardiaca.","Activación del SVB y SVA.","Rcp inmediata y desfibrilación temprana como componentes fundamentales."],"correcta":1},{"id":8,"tema":"Transporte sanitario","pregunta":"Para que un vehículo pueda ser adscrito a una autorización de transporte sanitario, deberá resultar acreditado que se encuentra provisto de:","opciones":["Solo es necesario disponer de Certificación técnico-sanitaria en vigor.","Certificación técnico-sanitaria en vigor y que su titular dispone de un vehículo que solo puede estar en régimen de propiedad.","Certificación sanitaria en vigor y que su titular dispone de un vehículo que puede ser en arrendamiento.","Certificación técnico-sanitaria en vigor y que su titular dispone de un vehículo, que puede ser en propiedad o arrendamiento financiero."],"correcta":3},{"id":9,"tema":"Transporte sanitario","pregunta":"Las autorizaciones de transporte sanitario otorgadas conforme a la orden PRE/1435/2013 de 23 de julio, habilitan para realizar dicho transporte en:","opciones":["El Estado, sin limitaciones respecto a su radio de acción.","La Comunidad Autónoma donde han sido inscritos los vehículos, con limitaciones respecto a su radio de acción.","La Unión Europea, sin limitaciones respecto a su radio de acción.","La Comunidad Autónoma Vasca, sin limitaciones respecto a su radio de acción."],"correcta":0},{"id":10,"tema":"Transporte sanitario","pregunta":"Según la ORDEN PRE 1435/2013, el otorgamiento de las autorizaciones de transporte sanitario se realizará:","opciones":["Por el órgano competente para la expedición de las autorizaciones de transporte discrecional interurbano.","Por el órgano competente para la expedición de las autorizaciones del departamento de Sanidad.","Por el órgano competente para la expedición de las autorizaciones del departamento de Trabajo.","Por el órgano competente para la expedición de las autorizaciones del ministerio de Fomento, Sanidad y Consumo."],"correcta":0},{"id":11,"tema":"Transporte sanitario","pregunta":"La autorización de transporte sanitario público o privado complementario se otorgarán con un plazo de:","opciones":["Con un plazo prefijado de tres años, ampliable a otros tres años.","Sin plazo, entendiéndose a tal efecto no superar la antigüedad del vehículo.","Sin plazo de duración prefijado, pero puede estar condicionada su validez a la comprobación periódica del mantenimiento de las condiciones iniciales.","Con un plazo máximo de ocho años, ampliable por otros dos años."],"correcta":2},{"id":12,"tema":"Transporte sanitario","pregunta":"En caso de que la certificación técnico-sanitaria sea suspendida, se considera:","opciones":["El vehículo a la que está referida, tiene el plazo de un mes para subsanar los errores que han llevado a esa suspensión.","El vehículo a la que está referida, queda inhabilitado para realizar el transporte sanitario.","El vehículo a la que está referida, tiene el plazo de dos años, tal como indica su visado para subsanar los errores que han llevado a esa suspensión.","El vehículo a la que hace referencia, tiene el plazo de seis meses para subsanar los errores que han llevado a esa suspensión."],"correcta":1},{"id":13,"tema":"Transporte sanitario","pregunta":"Para la obtención de la certificación técnico-sanitaria será necesario presentar ante el órgano competente la siguiente documentación:","opciones":["Impreso oficial, permiso de circulación, número de bastidor y titularidad del vehículo.","Matrícula, clase del vehículo, ficha de inspección técnica y memoria descriptiva.","Impreso oficial normalizado, matrícula, número de bastidor, clase y antigüedad del vehículo.","Memoria descriptiva de las características técnicas y el equipamiento sanitario y dotación de personal, ficha de inspección técnica, permiso de circulación del vehículo e impreso oficial normalizado."],"correcta":3},{"id":14,"tema":"Transporte sanitario","pregunta":"Para la obtención de la certificación técnico-sanitaria será necesario acreditar el cumplimiento de, al menos, uno de los siguientes requisitos:","opciones":["El vehículo deberá estar matriculado y habilitado para circular y no superar la antigüedad de 10 años, contando desde su primera matriculación.","El vehículo deberá estar matriculado y habilitado para circular y no superar la antigüedad de 10 años, independientemente de su fecha de matriculación.","El vehículo deberá estar matriculado y habilitado para circular y no superar la antigüedad de 2 años, independientemente de su fecha de matriculación.","El vehículo deberá estar matriculado y habilitado para circular y no superar la antigüedad de 8 años, contando desde su primera matriculación."],"correcta":0},{"id":15,"tema":"Transporte sanitario","pregunta":"Según la Orden PRE/1435/2013, las certificaciones técnico-sanitarias de los vehículos de transporte sanitario deberán:","opciones":["Depositarse en el órgano competente habilitado a tal efecto por cada Comunidad Autónoma.","Depositarse en el órgano competente en materia de sanidad en el lugar en que se encuentren residenciados.","Ir en todo momento junto con la documentación del vehículo.","Custodiarse en las oficinas de la empresa titular del vehículo."],"correcta":2},{"id":16,"tema":"Mecánica del vehículo","pregunta":"Entre los tiempos de funcionamiento de un motor diesel, cuando hablamos de la admisión, la diferencia fundamental entre esta en un motor de explosión es:","opciones":["La admisión de un motor diésel admite aire y combustible","La admisión de un motor diésel admite aire solamente","La admisión de un motor diésel admite combustible solamente","La admisión de un motor diésel admite aire y aceite"],"correcta":1},{"id":17,"tema":"Transporte sanitario","pregunta":"A la hora de proceder a la certificación técnico-sanitaria, una vez examinada la documentación aportada por el órgano competente, se podrá otorgar una certificación provisional que tendrá una validez de:","opciones":["Una validez máxima de 2 meses.","Una validez máxima de 3 meses.","Una validez máxima de dos años.","Una validez máxima de 10 años."],"correcta":1},{"id":18,"tema":"Transporte sanitario","pregunta":"La pérdida de la certificación técnico-sanitaria procederá cuando se produzca cualquiera de las siguientes circunstancias:","opciones":["Recalificación del vehículo de acuerdo a su finalidad.","Falta de renovación de la certificación en el plazo previsto.","a) y b) son correctas.","a) y b) son falsas."],"correcta":2},{"id":19,"tema":"Transporte sanitario","pregunta":"En el Registro de Certificaciones Técnico-Sanitarias deberán figurar:","opciones":["Las certificaciones técnicas sanitarias, tanto las vigentes como las no vigentes.","Todos los cambios en la titularidad de la empresa.","Solo se registran las certificaciones no vigentes, estando las vigentes en el departamento de Salud.","Se registran únicamente las bajas y ceses en la actividad de los vehículos."],"correcta":1},{"id":20,"tema":"Transporte sanitario","pregunta":"El Real Decreto 836/2012 de 25 de mayo tiene por objeto:","opciones":["Establecer las características técnicas de los vehículos destinados a la realización de servicios de transporte sanitario por carretera.","Establecer el equipamiento sanitario de los vehículos destinados a la realización de servicios de transporte sanitario por carretera.","Establecer la dotación de personal de los vehículos destinados a la realización de servicios de transporte sanitario por carretera.","Todas las anteriores son ciertas."],"correcta":3},{"id":21,"tema":"Transporte sanitario","pregunta":"El transporte sanitario por carretera aprobado por el Real Decreto 836/2012 podrá ser realizado por las siguientes categorías de vehículos de transporte sanitario:","opciones":["Ambulancias de clase A1, ambulancias de clase A2, ambulancias de clase B y ambulancias de clase C.","Ambulancias de clase A, ambulancias de clase B1, ambulancias de clase B2 y ambulancias de clase C.","Ambulancias de clase A, ambulancias de clase B, ambulancias de clase C1 y ambulancias de clase C2.","Ambulancias de clase A, ambulancias de clase B, ambulancias de clase C y ambulancias de clase D."],"correcta":0},{"id":22,"tema":"Transporte sanitario","pregunta":"Indique la respuesta correcta:","opciones":["Las ambulancias de clase B son las destinadas al transporte de pacientes en camilla","Las ambulancias de clase B son las destinadas a proporcionar soporte vital básico y atención sanitaria inicial.","Las ambulancias de clase B son las destinadas al transporte colectivo, acondicionadas para el transporte conjunto de personas enfermas cuyo traslado no revista carácter de urgencia.","Las ambulancias de clase B son las destinadas a proporcionar soporte vital avanzado."],"correcta":1},{"id":23,"tema":"Transporte sanitario","pregunta":"En cuanto a la identificación exterior que permita distinguir claramente que se trata de una ambulancia:","opciones":["La inscripción de la palabra ambulancia se colocará únicamente en la parte trasera de la ambulancia.","La inscripción de la palabra ambulancia se colocará únicamente en la parte delantera de la ambulancia.","No es necesaria la inscripción con la palabra ambulancia.","La inscripción de la palabra ambulancia se colocará tanto en la parte trasera como delantera de la ambulancia."],"correcta":3},{"id":24,"tema":"Transporte sanitario","pregunta":"Según el R.D 836/2012 de 25 de mayo, los documentos que son obligatorios llevar en la ambulancia son:","opciones":["Libro de reclamaciones y registro de desinfecciones del habitáculo y del equipamiento.","Registro de desinfecciones y protocolos de Osakidetza.","Partes asistenciales y protocolos de Osakidetza, registro de desinfecciones.","Libro de reclamaciones y partes asistenciales."],"correcta":0},{"id":25,"tema":"Transporte sanitario","pregunta":"Según el R.D 836/2012, la dotación de personal mínima de las ambulancias asistenciales de clase B destinados a la prestación de transporte sanitario será:","opciones":["Al menos una persona conductora que ostente, como mínimo, el certificado de profesionalidad de transporte sanitario y otra persona en funciones de ayudante que ostente, como mínimo, la misma titulación.","Al menos, una persona conductora que esté en posesión del título de FP de Técnico en Emergencias Sanitarias y otra persona en funciones de ayudante que ostente, como mínimo, la misma titulación.","Al menos, una persona conductora que esté en posesión del título de FP de Técnico en Emergencias Sanitarias y otra persona técnica que ostente, como mínimo, el CP de transporte sanitario.","Al menos, con una persona conductora que esté en posesión del título de FP de Técnico en Emergencias Sanitarias y con una persona enfermera que ostente el título de Grado."],"correcta":1},{"id":26,"tema":"Transporte sanitario","pregunta":"Según el Real Decreto 836/2012 las características que la célula sanitaria debe cumplir, entre otras, con las siguientes exigencias:","opciones":["Lunas translúcidas. En el caso de los vehículos de transporte colectivo podrán optar por otro dispositivo que asegure eventualmente la intimidad de la persona paciente.","Medidas de isotermia e insonorización aplicadas a la carrocería.","Armarios para material, instrumental y lencería.","Todas las anteriores son ciertas."],"correcta":3},{"id":27,"tema":"Transporte sanitario","pregunta":"Según el Real Decreto 836/2012 :“El personal voluntario que desempeñe las funciones de conducción en entidades cuya actividad principal sea la prestación de servicios de asistencia sanitaria con una finalidad humanitaria”, ¿qué requisitos deberá ostentar?","opciones":["No deberán ostentar título o certificado alguno.","Deberán ostentar, como mínimo, el título de FP de Técnico en Emergencias Sanitarias.","Deberán ostentar, como mínimo, el certificado de profesionalidad de transporte sanitario.","Deberán ostentar, como mínimo, el certificado de profesionalidad de transporte sanitario e incidentes con múltiples víctimas."],"correcta":2},{"id":28,"tema":"Transporte sanitario","pregunta":"Según el Real Decreto 836/2012 las características de la célula sanitaria debe cumplir con las siguientes exigencias: (Indique la respuesta INCORRECTA)","opciones":["Lunas translúcidas. En el caso de los vehículos de transporte colectivo podrán optar por otro dispositivo que asegure eventualmente la intimidad de la persona paciente.","Climatización e iluminación independientes de las del habitáculo de la persona conductora.","Las ambulancias no asistenciales deberán contar, además, con dispositivos de transmisión de datos y localización GPS con su Centro de Coordinación.","Armarios para material, instrumental y lencería."],"correcta":2},{"id":29,"tema":"Mecánica del vehículo","pregunta":"En el sector del automóvil, los vehículos se pueden clasificar en función del empleo para el que han sido concebidos, por los que se pueden dividir en tres grandes grupos que son:","opciones":["Vehículos industriales ligeros, vehículos industriales pesados y vehículos de competición.","Vehículos monovolúmenes, de dos volúmenes y de tres volúmenes.","Por la configuración de sus compartimientos, por la configuración de su forma exterior y por la configuración de sus prestaciones.","Vehículos industriales, especiales y turismos."],"correcta":3},{"id":30,"tema":"Mecánica del vehículo","pregunta":"Los vehículos de tipo dos volúmenes tiene dos zonas claramente diferenciadas:","opciones":["El volumen fronto central y el trasero.","El compartimiento motor y el maletero.","La parte frontal y el habitáculo.","La zona del chasis y la plataforma."],"correcta":2},{"id":31,"tema":"Mecánica del vehículo","pregunta":"¿Cuáles de estos elementos forman parte de la seguridad activa del vehículo?","opciones":["Los airbags.","Las barras laterales.","El ASR.","Todas son correctas."],"correcta":2},{"id":32,"tema":"Mecánica del vehículo","pregunta":"El ESP es un sistema electrónico de seguridad del vehículo cuya función principal es:","opciones":["Evitar el deslizamiento de las ruedas sobre sí mismas cuando las condiciones de adherencia del neumático disminuyen.","Evitar el deslizamiento de las ruedas sobre sí mismas cuando se les aplica a éstas más potencia de las que las condiciones de adherencia permiten.","Es un sistema que evita el bloqueo de los frenos mientras el vehículo se está desplazando con el fin de no perder su direccionabilidad.","Es un sistema que evita la posibilidad de que el vehículo derrape al tomar una curva porque se ha producido un giro de volante brusco."],"correcta":3},{"id":33,"tema":"Mecánica del vehículo","pregunta":"Cuando hablamos de seguridad preventiva en el automóvil, ¿a qué nos estamos refiriendo?","opciones":["Al conjunto de dispositivos y características del vehículo que crean un entorno confortable en la persona que conduce.","Al conjunto de dispositivos que van a prevenir y evitar posibles accidentes.","Según el reglamento de circulación, a todos los cursos de formación, haciendo hincapié a los cursos de especialización de personas conductoras.","A los sistemas ABS, ASR y ASP que están diseñados con el fin de evitar situaciones que pudieran ocasionar accidentes."],"correcta":0},{"id":34,"tema":"Mecánica del vehículo","pregunta":"En un vehículo, el volante de inercia, ¿dónde va situado?","opciones":["Están situados en las gargantas practicadas en la cabeza del pistón.","Situado junto a los frenos, van a impedir que el vehículo derrape al tomar una curva cuando las condiciones del suelo han disminuido.","Situado junto a los frenos, van a impedir el desplazamiento de las ruedas en caso de derrape.","Situado en uno de los extremos del cigüeñal."],"correcta":3},{"id":35,"tema":"Mecánica del vehículo","pregunta":"¿Cuáles son las funciones del segmento del pistón?","opciones":["Asegurar la estanqueidad entre el cilindro y el pistón, evitar el paso de aceite hacia la cámara de compresión y facilitar la evacuación de calor.","Transmite la fuerza procedente de la expansión de los gases y el movimiento al cigüeñal.","Convierte el movimiento ascendente y descendente del pistón en movimiento giratorio en el cigüeñal.","Todas son correctas."],"correcta":0},{"id":36,"tema":"Mecánica del vehículo","pregunta":"¿Cuál es la misión de los balancines?","opciones":["Abrir las válvulas.","Cerrar las válvulas exclusivamente.","Transmitir el movimiento desde el taqué hasta el muelle.","Permite la admisión y escape del cilindro."],"correcta":0},{"id":37,"tema":"Mecánica del vehículo","pregunta":"Los elementos que, entre otros, componen el circuito de refrigeración, son los siguientes:","opciones":["Radiador, taqué, bomba y termostato.","Botella de expansión, purgadores y válvula de apertura.","Radiador, manguitos, purgadores y líquido refrigerante.","Radiador, botella de expansión y líquido lubricante."],"correcta":2},{"id":38,"tema":"Mecánica del vehículo","pregunta":"¿Qué aparato del automóvil tiene como misión regular la temperatura del líquido refrigerante e impide la circulación del refrigerante hacia el radiador?","opciones":["La bomba de expansión.","Los purgadores.","El termostato.","Los elementos de control."],"correcta":2},{"id":39,"tema":"Mecánica del vehículo","pregunta":"¿Cuáles de estas características son más representativas de los aceites lubricantes de los automóviles?","opciones":["Viscosidad, untuosidad y estabilidad química.","Punto de congelación, punto de inflamación y punto de ebullición.","Detergencia y dispersión, relación lubricación-cilindrada.","Estabilidad química y física."],"correcta":0},{"id":40,"tema":"Mecánica del vehículo","pregunta":"Respecto a la bomba de aceite, indique la respuesta correcta:","opciones":["La bomba de aceite es el elemento mecánico que debe garantizar un caudal de aceite en el circuito superior al necesario y a una presión adecuada.","La bomba de aceite limita la presión en el circuito hasta un valor preestablecido por la empresa fabricante en torno a 5 Kgf./em2.","La bomba de aceite dispone de un depósito de aceite y un filtro.","Todas son erróneas."],"correcta":0},{"id":41,"tema":"Mecánica del vehículo","pregunta":"El árbol de transmisión es una parte del automóvil que se utiliza en, ¿qué tipo de vehículos?","opciones":["En los vehículos con motor delantero exclusivamente.","En los vehículos con motor delantero y trasero exclusivamente.","En los vehículos de motor trasero y tracción delantera exclusivamente.","En los vehículos con motor delantero y tracción trasera y en los vehículos de tracción total."],"correcta":3},{"id":42,"tema":"Mecánica del vehículo","pregunta":"Indique la respuesta correcta respecto a los palieres de un automóvil.","opciones":["Los palieres están unidos por uno de los extremos a los planetarios del diferencial y por el otro a los bujes de las ruedas.","Los palieres consisten en unas horquillas unidas a unos ejes alojados en el interior de la caja de cambios.","Los palieres están situados entre el volante de inercia y la maza de embrague.","Los palieres son un dispositivo que se encarga de presionar el diafragma del embrague cuando la persona conductora pisa el embrague."],"correcta":0},{"id":43,"tema":"Mecánica del vehículo","pregunta":"Los amortiguadores son una parte del automóvil cuya función es:","opciones":["Un conjunto de hojas de acero superpuestas y unidas a través de abrazaderas.","Los amortiguadores absorben los impactos para que la rueda esté en contacto continuo con el suelo.","Los amortiguadores controlan las oscilaciones de los elementos elásticos y contribuyen a la estabilidad de marcha del vehículo.","Los amortiguadores evitan el balanceo del vehículo en su paso por las curvas."],"correcta":2},{"id":44,"tema":"Mecánica del vehículo","pregunta":"La suspensión de tipo Mc Pherson dentro del sistema de suspensión de un vehículo, es un tipo de suspensión:","opciones":["Exclusivamente delantera.","Delantera y trasera.","Exclusivamente Hidroneumática.","De suspensión por eje rígido."],"correcta":1},{"id":45,"tema":"Mecánica del vehículo","pregunta":"Las bieletas de dirección del automóvil tiene como función:","opciones":["Hacer elástica la unión entre la mangueta y la caja de dirección.","Unir la caja de la dirección con una mangueta a través de una rótula para transmitir movimiento y regular el alineado de la dirección.","Sujetar la rueda con una inclinación respecto del suelo.","Dar a la mangueta una inclinación para que la rueda no apoye totalmente perpendicular al suelo."],"correcta":1},{"id":46,"tema":"Mecánica del vehículo","pregunta":"Cuando hablamos de los discos de frenos de un automóvil, indique la respuesta correcta:","opciones":["Son los elementos que rozan entre ellos para reducir la velocidad.","Abrazan las pastillas y es en ellos donde se monta el actuador hidráulico.","Los autoventilados llevan practicadas unas ranuras radiales para facilitar la evacuación del calor.","Presionan las pastillas de freno para frenar el vehículo cuando se presiona el pedal."],"correcta":2},{"id":47,"tema":"Mecánica del vehículo","pregunta":"Cuáles son las propiedades que tiene que cumplir el líquido de frenos de un automóvil:","opciones":["Durabilidad aceptable (es recomendable sustituirlo cada 4 años o 150.000kms)","Admitir aditivos que permitan reducir la presión.","Temperatura de ebullición baja y de congelación alta.","Temperatura de ebullición alta y de congelación baja."],"correcta":3},{"id":48,"tema":"Mecánica del vehículo","pregunta":"Cuando hablamos de la rueda metálica de un vehículo, sus componentes son:","opciones":["La llanta y el disco.","Un revestimiento de goma impermeable y vulcanizado.","La cubierta y la llanta.","El disco y la cubierta."],"correcta":0},{"id":49,"tema":"Mecánica del vehículo","pregunta":"Las funciones que cumple la banda de rodadura de un neumático son, entre otras:","opciones":["Adherencia al suelo tanto longitudinal como transversal y resistencia al choque y al desgaste.","Garantizar la buena direccionabilidad.","Contribuir al confort de marcha disminuyendo la sonoridad.","Todas son correctas."],"correcta":3},{"id":50,"tema":"Mecánica del vehículo","pregunta":"Una presión baja de los neumáticos provoca, entre otros, los siguientes efectos:","opciones":["Excesiva tensión del tejido de carcasa y pérdida de adherencia.","Grietas en el fondo de la escultura y fatiga de los talones.","Pérdida de estabilidad y desgaste más acusado en la parte central de la banda de rodadura.","Mayor consumo y excesiva flexibilidad."],"correcta":3},{"id":51,"tema":"Electricidad y vehículo eléctrico","pregunta":"El circuito de carga del sistema eléctrico del vehículo está formado por:","opciones":["La llave de contacto, el relé y la batería.","El motor de arranque, el alternador y las bobinas.","El distribuidor, el relé y un alternador.","Un alternador, una batería y un regulador."],"correcta":3},{"id":52,"tema":"Electricidad y vehículo eléctrico","pregunta":"¿Qué circuitos eléctricos forman parte del circuito de maniobra?","opciones":["Circuito eléctricos de posición, luz de cruce y las intermitencias.","Las intermitencias, las luces de freno y la luz de marcha atrás.","Las luces antiniebla y las luces de freno.","La luz de marcha atrás, las intermitencias y la luz de cruce."],"correcta":1},{"id":53,"tema":"Mecánica del vehículo","pregunta":"Entre los componentes del sistema ABS Bosh (cuatro canales) de un automóvil encontramos:","opciones":["El plato portafreno y el actuador hidráulico.","El tensor automático y un sensor móvil en cada rueda que informa de las revoluciones de cada rueda.","Una rueda fónica móvil y un sensor fijo en cada rueda.","Un grupo hidráulico donde se alojan unas electroválvulas y las zapatas."],"correcta":2},{"id":54,"tema":"Normativa y seguridad vial","pregunta":"En relación a los paneles de mensaje variable. Indique la respuesta INCORRECTA.","opciones":["Informan, advierten de posibles peligros.","Dan recomendaciones o instrucciones de obligado cumplimiento.","Deben cambiar el mensaje cada 45 minutos.","Regulan la circulación adaptándola a las circunstancias."],"correcta":2},{"id":55,"tema":"Normativa y seguridad vial","pregunta":"Indique la respuesta correcta sobre los semáforos:","opciones":["Una luz amarilla intermitente obliga a las personas que conducen a extremar la precaución.","Una luz verde intermitente obliga a las personas que conducen a extremar la precaución.","Una luz amarilla intermitente prohíbe temporalmente el paso.","Una luz roja intermitente obliga a las personas que conducen a extremar la precaución."],"correcta":0},{"id":56,"tema":"Normativa y seguridad vial","pregunta":"Según las normas de circulación, las señales de reglamentación tienen como finalidad:","opciones":["Indicar obligaciones, limitaciones o prohibiciones.","Indicar la proximidad de la naturaleza de un peligro difícil de ser percibido a tiempo.","Facilitar a la persona usuaria de las vías ciertas indicaciones que pueden ser de utilidad.","Todas son correctas."],"correcta":0},{"id":57,"tema":"Normativa y seguridad vial","pregunta":"¿Cuál es el principal responsable de las causas de accidentes de circulación?","opciones":["El factor vehículo.","El factor humano.","Exceso de carga o mala distribución de esta.","La vía."],"correcta":1},{"id":58,"tema":"Normativa y seguridad vial","pregunta":"En cuáles de los siguientes casos se circulará a velocidad moderada y si fuera preciso se detendrá el vehículo, según las normas de seguridad vial:","opciones":["En tramos con edificios de inmediato acceso a la vía.","En los casos de niebla densa, lluvia intensa, nevada, nubes de polvo o humo.","a) y b) son correctas.","a) y b) son incorrectas."],"correcta":2},{"id":59,"tema":"Normativa y seguridad vial","pregunta":"Cuando hablamos de la documentación del vehículo y cuando nos referimos del permiso de circulación: (Indique la respuesta correcta)","opciones":["Exclusivamente se pueden llevar el original.","Se puede llevar una fotocopia.","Se deben llevar los originales o fotocopias debidamente cotejadas.","No es obligatorio llevarlo en el vehículo."],"correcta":2},{"id":60,"tema":"Normativa y seguridad vial","pregunta":"El efecto de la depresión en la persona conductora, puede causar efectos como:","opciones":["Mayor irritabilidad, ansiedad e inseguridad.","Aumentar la agresividad, hostilidad y competitividad.","Aumenta la tendencia a respetar las señales y normas de circulación.","Controlan peor la velocidad, pudiendo conducir de forma errática."],"correcta":0},{"id":61,"tema":"Conducción y dinámica","pregunta":"La fuerza centrífuga a las que está sometido el vehículo en las curva (indique la respuesta correcta):","opciones":["Viene determinada por la línea curva que el vehículo quiere seguir, empujando hacia el interior de la curva al vehículo.","Viene determinada por la línea recta que el vehículo quiere seguir, empujando hacia el exterior de la curva al vehículo.","Es la fuerza que viene determinada cuanto más cerrada es la curva y empuja el vehículo hacia el interior.","La a) y la c) son correctas."],"correcta":1},{"id":62,"tema":"Sanitario y SVB","pregunta":"El laringoscopio óptico (modelo Airtraq) permite a la persona que lo utiliza:","opciones":["Visualizar el interior de la tráquea a través del visor óptico iluminado.","El aislamiento de la vía aérea.","La visualización de la imagen visible en el Airtraq en una pantalla portátil.","Disponer de un dispositivo de aislamiento de la vía aérea que ofrece una solución para la oxigenación pasiva."],"correcta":0},{"id":63,"tema":"Sanitario y SVB","pregunta":"La ventilación mecánica que se realiza a través del respirador puede ser de dos tipos. Indique la correcta:","opciones":["Los métodos invasivos pueden ser con intubación o sin intubación.","Los métodos invasivos requieren intubación de la persona paciente y los no invasivos se usan con máscara.","Los métodos no invasivos requieren intubación de la persona paciente y los invasivos se usan generalmente una máscara.","Los métodos no invasivos pueden ser con intubación o sin intubación."],"correcta":1},{"id":64,"tema":"Sanitario y SVB","pregunta":"Un monitor desfibrilador es un aparato que permite realizar una serie de terapias como son:","opciones":["La desfibrilación, la cardioversión eléctrica y la valoración de la temperatura.","La cardioversión eléctrica y la función de marcapasos interno.","La función de marcapasos externo, cardioversión eléctrica y desfibrilación.","Monitoriza todas las constantes y realiza la desfibrilación solamente."],"correcta":2},{"id":65,"tema":"Sanitario y SVB","pregunta":"Cuando se va a realizar una intubación orotraqueal el bloqueante neuromuscular de acción rápida y corta que se va a utilizar, como norma general, será:","opciones":["Vecuronio.","Fentanilo.","Midazolam.","Succinilcolina."],"correcta":3},{"id":66,"tema":"Sanitario y SVB","pregunta":"Según la OMS reacción adversa a un medicamento (RAM) es:","opciones":["Todo efecto perjudicial y no deseado que ocurre a dosis usadas con fines terapéuticos, profilácticos o de diagnóstico.","Todo efecto adverso o no que se produzca por la toma de medicación.","Se consideran RAM solo en los casos que la reacción haya provocado la muerte después de la toma de una medicación, ya sea de manera voluntaria o no.","Todas son falsas."],"correcta":0},{"id":67,"tema":"Sanitario y SVB","pregunta":"Las vías de administración de la adrenalina son:","opciones":["Vía intravenosa, exclusivamente.","Vía intravenosa, subcutánea, inhalatoria y endotraqueal.","Se puede administrar a través de todas las vías.","Vía intravenosa, subcutánea, oral, inhalatoria y endotraqueal."],"correcta":1},{"id":68,"tema":"Sanitario y SVB","pregunta":"¿Cuál sería la zona de elección para una punción por vía intraósea en un niño o una niña de 4 años?","opciones":["Porción inferior del esternón.","Maléolo tibial.","Tuberosidad tibial.","Porción proximal del fémur."],"correcta":2},{"id":69,"tema":"Sanitario y SVB","pregunta":"En un niño o una niña de tres años inconsciente, ¿durante cuánto tiempo comprobaremos la respiración?","opciones":["Un máximo de 10 segundos.","Un máximo de 5 segundos.","Un máximo de 2 segundos.","Un máximo de 8 segundos."],"correcta":0},{"id":70,"tema":"Sanitario y SVB","pregunta":"¿Cuál es la definición de noria de rescate en caso de un IMV?","opciones":["El circuito realizado desde el parque de ambulancias hasta el puesto de carga.","El circuito realizado desde la zona de carga hasta el centro sanitario de destino.","El circuito realizado desde el centro sanitario a la zona del incidente.","El dispositivo que permite llevar a las víctimas desde el punto de impacto hasta el área sanitaria."],"correcta":3},{"id":71,"tema":"Sanitario y SVB","pregunta":"En un IMV, la persona responsable de transportes y comunicaciones, tendrá como funciones, entre otras, las siguientes:","opciones":["Mantendrá informada a la persona sanitaria al mando del número de víctimas y su prioridad.","Supervisará y si fuera necesario organizará la noria de camilleo.","Solicitará al centro coordinador el destino de las víctimas preparadas para traslado.","Supervisará el trabajo de los equipos que colaboran en el área asistencial."],"correcta":2},{"id":72,"tema":"Sanitario y SVB","pregunta":"Indique la respuesta correcta:","opciones":["Antes de movilizar hay que inmovilizar, aunque exista una situación de parada cardiaca, riesgo de incendio o explosión.","Antes de inmovilizar hay que movilizar, aunque exista una situación de parada cardiaca, riesgo de incendio o explosión.","Antes de movilizar hay que inmovilizar, excepto que exista una situación de parada cardiaca, riesgo de incendio o explosión.","Antes de inmovilizar hay que movilizar, excepto que exista una situación de parada cardiaca, riesgo de incendio o explosión."],"correcta":2},{"id":73,"tema":"Sanitario y SVB","pregunta":"Ante la presencia de una fractura, tras valorar el mecanismo lesional y aseguradas las funciones vitales, la actuación va dirigida a seguir los siguientes pasos:","opciones":["Explorar, inmovilizar y movilizar.","Preguntar a la persona accidentada, inspección, palpación y movilización.","Valoración de la fractura y pulsos distales, retirada de elementos de compresión, alienación del miembro afectado (si está indicado), inmovilización y reevaluación.","Todas son correctas."],"correcta":2},{"id":74,"tema":"Sanitario y SVB","pregunta":"El dispositivo tipo KENDRICK, es un dispositivo que sirve para:","opciones":["Inmovilizar la columna vertebral.","Aislar la vía aérea en caso de vómito.","Es un laringoscopio de última generación con luz y tiene acoplada una cámara.","Nos va a permitir valorar el nivel de monóxido de carbono en sangre."],"correcta":0},{"id":75,"tema":"Sanitario y SVB","pregunta":"En un traslado de una/un neonato en el interior de una incubadora, ¿qué aspecto importante tendremos en cuenta? (Indique la respuesta correcta):","opciones":["Adecuar la temperatura, ya que son muy sensibles a los cambios de temperatura.","Adecuar los ruidos ambientales, ya que son muy sensibles al ruido.","Adecuar las vibraciones de la zona asistencial.","Se realizará siempre por carretera, para evitar la altitud, que puede ser perjudicial."],"correcta":0},{"id":76,"tema":"Sanitario y SVB","pregunta":"¿Cuál es la posición de traslado de una mujer embarazada cuyo parto no es inminente?","opciones":["Decúbito supino con la cabeza en los pies de la camilla.","Decúbito lateral derecho.","Decúbito supino.","Decúbito lateral izquierdo."],"correcta":3},{"id":77,"tema":"Sanitario y SVB","pregunta":"A la hora de transferir una persona paciente de un/una profesional sanitaria a otro/otra, esta transferencia debe ser:","opciones":["Transferencia verbal únicamente.","Transferencia documentada únicamente.","Transferencia verbal y documentada.","Transferencia escrita."],"correcta":2},{"id":78,"tema":"Sanitario y SVB","pregunta":"La lona de rescate es un tipo de material que se utiliza fundamentalmente:","opciones":["En pacientes que no tengan lesiones traumáticas.","En pacientes a rescatar en espacios confinados y a quienes hay que inmovilizar la columna vertebral.","En pacientes con lesiones traumáticas.","Es apta para usarse en helicópteros, en el agua, alta montaña."],"correcta":0},{"id":79,"tema":"Sanitario y SVB","pregunta":"En cuanto a las premisas de uso de los collarines laterales como son los rígidos tipos Philadelphia, tenemos que tener en cuenta que:","opciones":["Permite movimientos de flexoextensión de la cabeza sin limitar los laterales.","Permite movimientos de flexoextensión de la cabeza limitando los laterales.","Impide movimientos de flexoextensión de la cabeza limitando los laterales.","Impide movimientos de flexoextensión de la cabeza sin limitar los laterales."],"correcta":3},{"id":80,"tema":"Sanitario y SVB","pregunta":"Según el protocolo asistencial de SVB en caso de convulsión, se podría definir el estatus epiléptico como:","opciones":["Episodio paroxístico y autolimitado inferior a 3 minutos.","Crisis epiléptica con una duración menor a 5 minutos.","Varias crisis repetidas que no permiten recuperación entre ellas.","Varias crisis repetidas que sí permiten recuperación entre ellas."],"correcta":2},{"id":81,"tema":"Sanitario y SVB","pregunta":"Según el protocolo asistencial de SVB en caso de asistencia por un síncope, dentro de los aspectos mínimos de exploración son los siguientes:","opciones":["FC, relleno capilar, pulsos en EESS.","Trabajo respiratorio, FR y Pulsioximetría.","Si presenta dolor torácico, de espalda o abdominal que haga sospechar una disección de aorta, toma de TA en ambos brazos.","Todas son correctas."],"correcta":3},{"id":82,"tema":"Sanitario y SVB","pregunta":"Según el protocolo asistencial de SVB en caso de emergencias pediátricas por trauma grave, la hipotensión en menores de 1 a 10 años se valora de la siguiente manera:","opciones":["PAS < 70 + (edad en años x 2).","PAS < 60 + (edad en años x 2).","PAS > 70 + (edad en años x 2).","PAS ≤ 90."],"correcta":0},{"id":83,"tema":"Sanitario y SVB","pregunta":"Según el protocolo asistencial de SVB en caso de lesión medular traumática, el shock neurogénico tiene los siguientes signos:","opciones":["Signos de shock con taquicardia, taquipnea, palidez y sudoración profusa.","Signos de shock con taquicardia, bradipnea, palidez y piel seca.","Signos de shock con bradicardia, piel húmeda y fría.","Signos de shock con ausencia de taquicardia, piel seca y caliente."],"correcta":3},{"id":84,"tema":"Sanitario y SVB","pregunta":"Entre los diferentes distintivos de prioridad de las víctimas de un IMV, se encuentran:","opciones":["Cintas de colores, tarjetas de triaje, lonas de colores y banderines de señalización.","El TEP pediátrico, el triaje SHORT Y EL START.","Exclusivamente las tarjeta de triaje de Emergencias Osakidetza.","Todas son correctas."],"correcta":0},{"id":85,"tema":"Vías y carreteras","pregunta":"Según la red de carreteras de interés preferente la denominación Autopista Del Cantábrico, le corresponde la nomenclatura: (Indique la respuesta correcta)","opciones":["N-240.","AP-1.","A-8.","N-634."],"correcta":2},{"id":86,"tema":"Vías y carreteras","pregunta":"Según la red de carreteras de interés preferente la denominación Autopista Navarra - Gipuzkoa, le corresponde la nomenclatura. Señala la correcta:","opciones":["AP-68.","A-8.","AP-1.","A-15."],"correcta":3},{"id":87,"tema":"Sanitario y SVB","pregunta":"La posición de Fowler en la ambulancia la utilizaremos en los siguientes casos:","opciones":["Personas usuarias con problemas respiratorios.","Personas usuarias con problemas cardiacos.","Colocación de sondas nasogástricas.","Todas son correctas."],"correcta":3},{"id":88,"tema":"Transporte sanitario","pregunta":"La certificación técnico-sanitaria se otorgará por un plazo de duración de:","opciones":["Dos años para vehículos nuevos y anual a partir del segundo año de antigüedad, hasta los diez años.","Dos años para vehículos nuevos y prorrogable otros dos años hasta los 10 años.","Anual independientemente de si el vehículo es nuevo o de nueva matriculación.","Anual para vehículos nuevos y cada dos años a partir del segundo año de antigüedad, hasta los diez años."],"correcta":0},{"id":89,"tema":"Transporte sanitario","pregunta":"Según el Real Decreto 836/2012, los requisitos y condiciones técnicas de los vehículos de transporte sanitario considerados como básicos: (Indique la respuesta correcta)","opciones":["Tienen el carácter de mínimos, no pudiendo ser mejoradas por las empresas en la prestación de los servicios","Las Administraciones de las comunidades autónomas no podrán exigir otros requisitos y condiciones técnicas.","Tienen el carácter de mínimos, pudiendo ser mejoradas por las empresas en la prestación de los servicios.","Las Administraciones de las comunidades autónomas no podrán exigir otros requisitos en relación a la dotación de personal."],"correcta":2},{"id":90,"tema":"Transporte sanitario","pregunta":"El órgano competente procederá a denegar la certificación técnico-sanitaria si las especificaciones contenidas en la memoria no se ajustan a lo establecido en:","opciones":["ORDEN PRE 1435/2013 de 23 de julio.","Ley 8/1998, de 26 de junio de Ordenación Sanitaria de Euskadi.","RD 1428/2004 de 21 de noviembre.","RD 836/2012 de 25 de mayo."],"correcta":3},{"id":91,"tema":"Mecánica del vehículo","pregunta":"Los elementos, entre otros, que componen el sistema de dirección son:","opciones":["La columna de la dirección, el volante y las rótulas.","Los palieres y las rótulas.","El árbol de transmisión y el volante.","Manguitos y bieletas de dirección."],"correcta":0},{"id":92,"tema":"Transporte sanitario","pregunta":"La autorización de transporte sanitario habilitará para realizar transporte exclusivamente con los vehículos:","opciones":["Vinculado mediante inscripción de su matrícula en el Registro de Sanidad.","Vinculado mediante inscripción de su matrícula en el Registro de Empresas y Actividad de Transporte.","Vinculado mediante inscripción de su matrícula en el Registro de la Dirección General de Tráfico.","Vinculado mediante inscripción de su matrícula en el Registro de Transporte y Movilidad."],"correcta":1},{"id":93,"tema":"Vías y carreteras","pregunta":"Según la red de carreteras de interés preferente la denominación Autovía Norte Madrid- San Sebastián , le corresponde la nomenclatura: (Indique la respuesta correcta)","opciones":["N-240","N-1","AP-8","N-634"],"correcta":1},{"id":94,"tema":"Normativa y seguridad vial","pregunta":"Las y los agentes de la autoridad que se encargan de la vigilancia del tráfico podrán someter a las pruebas que se establezcan para la detección de las posibles intoxicaciones por alcohol:","opciones":["En cualquier momento y a cualquier persona usuaria de la vía o conductora.","A quienes conduzcan cualquier vehículo sin síntomas evidentes, fuera de los programas de controles preventivos de alcoholemia.","A las personas que, con ocasión de conducir un vehículo, sean requeridas al efecto por la autoridad dentro de los programas de controles preventivos de alcoholemia.","Todas las respuestas son verdaderas."],"correcta":2},{"id":95,"tema":"Transporte sanitario","pregunta":"La certificación técnico-sanitaria se otorgará por un plazo de duración de:","opciones":["Tres años para vehículos nuevos y anual a partir del tercer año de antigüedad","Dos años para vehículos nuevos y anual a partir del tercer año de antigüedad.","Dos años para vehículos nuevos y anual a partir del segundo año de antigüedad.","Tres años para vehículos nuevos y anual a partir del segundo año de antigüedad."],"correcta":2},{"id":96,"tema":"Mecánica del vehículo","pregunta":"¿De qué se encarga el colector de admisión? Seleccione la respuesta correcta.","opciones":["Se encarga de evacuar los gases quemados desde el exterior del cilindro hasta el tubo de escape.","Se encarga de canalizar los gases o aire de admisión hasta el exterior del cilindro, evitando que se produzcan contrapresiones en su exterior que impidan un correcto llenado del cilindro.","Se encarga de evacuar los gases quemados desde el interior del cilindro hasta el tubo de escape.","Se encarga de canalizar los gases o aire de admisión hasta el interior del cilindro, evitando que se produzcan contrapresiones en su interior que impidan un correcto llenado del cilindro."],"correcta":3},{"id":97,"tema":"Mecánica del vehículo","pregunta":"¿Qué elementos tratan de hacer elástica la unión entre la mangueta y la caja de dirección, transmitiendo el movimiento sin holguras?","opciones":["Las rótulas.","Las bieletas de dirección.","Tiranterias.","Los muelles."],"correcta":0},{"id":98,"tema":"Normativa y seguridad vial","pregunta":"Una zona marcada por franjas oblicuas paralelas enmarcadas por una línea continua, ¿qué significa?","opciones":["Proximidad de un paso a nivel.","Indica el comienzo de un carril reservado para determinados vehículos.","Indica una zona de detención.","Indica que no se puede entrar con un vehículo en dicha zona."],"correcta":3},{"id":99,"tema":"Sanitario y SVB","pregunta":"¿En qué casos realizaremos un “barrido a ciegas\" cuando haya una dificultad para conseguir una insuflación efectiva en una niña de 5 años?","opciones":["Tras abrir la vía aérea.","No se realizan “barridos a ciegas” con el dedo.","Tras 5 insuflaciones de rescate.","Antes de realizar la maniobra de tracción mandibular."],"correcta":1},{"id":100,"tema":"Sanitario y SVB","pregunta":"Conforme a lo previsto en el Marco Estratégico del Departamento de Salud 2021-2024 las enfermedades neurodegenerativas y neuromusculares son:","opciones":["Crónicas","Progresivas.","Incurables.","Son correctas todas las anteriores respuestas."],"correcta":3},{"id":101,"tema":"Sanitario y SVB","pregunta":"Acudís de emergencia a un intento autolítico con una persona que ha ingerido diazepam en grandes cantidades. ¿Qué medicamento podemos utilizar como antagonista?","opciones":["Flumazenil.","Naloxona.","Metilprednisolona.","Fentanilo."],"correcta":0},{"id":102,"tema":"Sanitario y SVB","pregunta":"¿Cuáles son las complicaciones más frecuentes ante las que nos enfrentamos cuando manejamos fracturas?","opciones":["Incremento de la posible hemorragia, sufrimiento de síncope por dolor y riesgo de infección.","Una fractura cerrada se puede transformar en una fractura abierta.","Infección generalizada y retraso en la consolidación del hueso.","Paraplejia o hemiplejia."],"correcta":0},{"id":103,"tema":"Sanitario y SVB","pregunta":"A la hora de explorar a una persona paciente con una disnea y según el protocolo asistencial en caso de disnea SVB, cuando evaluamos los síntomas de gravedad, tenemos que tener en cuenta los siguientes aspectos:","opciones":["Si tiene cefalea.","Si estaba realizando deporte.","Si le ha picado un insecto.","Todas son correctas."],"correcta":2},{"id":104,"tema":"Sanitario y SVB","pregunta":"A la hora de valorar la respiración en una persona adulta inconsciente, ante la presencia de boqueadas infrecuentes, lentas y ruidosas, ¿cuál será nuestra actuación?:","opciones":["Dejarla en la posición en la que fue encontrada, siempre que no exista mayor peligro.","Colocarla en Posición Lateral de Seguridad.","Prepararse para iniciar RCP.","Revaluar con regularidad sin iniciar RCP."],"correcta":2},{"id":105,"tema":"Conducción y dinámica","pregunta":"Cuando se circula sobre suelo mojado, la banda de rodadura actúa como una bomba rompiendo la película y evacuándola a través del dibujo esculpido en ella. El caudal aumenta a medida que aumenta la velocidad del neumático y puede generar una presión en el agua que se está evacuando. Cuando la presión aplicada en los surcos de la escultura iguala a la presión específica de la huella de la banda de rodadura sobre el suelo, se produce la flotación del neumático con la consiguiente pérdida de tracción y dirección. Por tanto, para evitar este fenómeno es imprescindible que:","opciones":["La banda de rodadura se encuentre en perfecto estado, no sobrepasar el límite de desgaste establecido, mantener la presión de inflado correcta y circular a velocidad moderada cuando se den circunstancias de suelo mojado.","La banda de rodadura no esté rota, no sobrepasar el límite de desgaste establecido, mantener alta la presión de inflado y circular a velocidad moderada cuando se den circunstancias de suelo mojado.","El estado de la banda de rodadura sea aceptable, no sobrepasar el límite de desgaste establecido, mantener la presión de inflado correcta y parar cuando se den circunstancias de suelo mojado.","La banda de rodadura se encuentre en perfecto estado, no sobrepasar el límite de desgaste establecido, mantener alta la presión de inflado y parar cuando se den circunstancias de suelo mojado."],"correcta":0},{"id":106,"tema":"Mecánica del vehículo","pregunta":"Son unos orificios dispuestos en el circuito de refrigeración taponados con tornillos metálicos o de plástico, que sirven para poder extraer el aire del circuito a través de ellos y así evitar bolsas que provocarían un incorrecto funcionamiento del sistema de refrigeración del motor:","opciones":["Manguitos.","Botella de expansión.","Purgadores.","Ventiladores."],"correcta":2},{"id":107,"tema":"Sanitario y SVB","pregunta":"Los principales agentes externos que pueden afectar a la fisiopatología de la persona paciente trasladada son:","opciones":["Los movimientos y las vibraciones del vehículo.","Las fuerzas de aceleración y desaceleración.","La temperatura del interior del habitáculo.","Todas son correctas."],"correcta":3},{"id":108,"tema":"Mecánica del vehículo","pregunta":"Para que un vehículo se desplace, además de un motor que genera la fuerza, son necesarias una serie de elementos que se encarguen de transmitir el movimiento del motor hacia las ruedas; los elementos encargados de esta misión pertenecen al sistema de transmisión y son los siguientes:","opciones":["Embrague, palieres y bujes.","Válvula de descarga, cárter y bomba de aceite.","Caja de cambios, árboles de transmisión y grupos diferenciales.","a) y c) son correctas."],"correcta":3},{"id":109,"tema":"Mecánica del vehículo","pregunta":"En cuanto a la presión de inflado, un exceso de presión provoca el efecto:","opciones":["Pérdida de estabilidad.","Pérdida de adherencia.","Desgaste más acusado en la parte central de la banda de rodadura.","Posible rotura de telas."],"correcta":2},{"id":110,"tema":"Sanitario y SVB","pregunta":"¿Cómo se denomina el dispositivo de aislamiento de la vía aérea que ofrece una solución para la oxigenación pasiva, que consiste en la insuflación de oxígeno de forma constante en los pulmones de la persona paciente ejerciendo una presión intrapulmonar controlada?","opciones":["Respirador.","Sistema RCP Boussignac®.","TET.","Todas son correctas."],"correcta":1},{"id":111,"tema":"Sanitario y SVB","pregunta":"¿Cómo se denomina la posición en la que la persona paciente se encuentra tumbada sobre su abdomen con la camilla en plano horizontal y la cabeza descansa girada hacia uno de los lados?","opciones":["Posición de decúbito dorsal.","Posición de decúbito prono.","Posición de decúbito supino.","Posición de decúbito lateral."],"correcta":1},{"id":112,"tema":"Conducción y dinámica","pregunta":"¿A qué se denomina distancia de detención o de parada técnica?","opciones":["Distancia que recorre el vehículo durante el tiempo de reacción.","Distancia que recorre el vehículo desde que la persona conductora ve el obstáculo hasta que consigue detenerlo.","Distancia que recorre el vehículo desde que la persona conductora acciona el freno hasta que detiene el vehículo.","Distancia que recorre el vehículo desde que la persona conductora ve el obstáculo hasta que acciona el freno."],"correcta":1},{"id":113,"tema":"Mecánica del vehículo","pregunta":"Los frenos de disco están compuestos por:","opciones":["Dos discos de freno solidarios al buje del cual toma movimiento, dos pinzas de freno, dos actuadores hidráulicos y pastillas de freno.","Dos discos de freno solidarios al buje del cual toma movimiento, una pinza de freno, un actuador hidráulico y pastillas de freno.","Un disco de freno solidario al buje del cual toma movimiento, dos pinzas de freno, dos actuadores hidráulicos y pastillas de freno.","Un disco de freno solidario al buje del cual toma movimiento, una pinza de freno, un actuador hidráulico y pastillas de freno."],"correcta":3},{"id":114,"tema":"Transporte sanitario","pregunta":"La dotación de personal mínima de los vehículos destinados a la prestación de los servicios de transporte sanitario es:","opciones":["Las ambulancias asistenciales de clase B, deberán contar, al menos, con una persona conductora que esté en posesión del título de formación profesional de técnico/a en emergencias sanitarias, previsto en el Real Decreto 1397/2007, de 29 de octubre, o correspondiente título extranjero homologado o reconocido y otra persona en funciones de ayudante que ostente, como mínimo, la misma titulación.","Las ambulancias asistenciales de clase A1y A2, deberán contar, al menos, con una persona conductora que esté en posesión del título de formación profesional de técnico/a en emergencias sanitarias, previsto en el Real Decreto 1397/2007, de 29 de octubre, o correspondiente título extranjero homologado o reconocido y otra persona en funciones de ayudante que ostente, como mínimo, la misma titulación.","Las ambulancias asistenciales de clase C, deberán contar, al menos, con una persona conductora que esté en posesión del título de formación profesional de técnico/a en emergencias sanitarias, previsto en el Real Decreto 1397/2007, de 29 de octubre, o correspondiente título extranjero homologado o reconocido y otro en funciones de ayudante que ostente, como mínimo, la misma titulación.","a) y b) son correctas."],"correcta":0},{"id":115,"tema":"Transporte sanitario","pregunta":"La autorización de transporte sanitario habilitará a los vehículos que se hayan vinculado mediante:","opciones":["La inscripción de su número de bastidor en el Registro de Empresas y Actividades de Transporte.","La inscripción del CIF de empresa en el Registro de Empresas y Actividades de Transporte.","La inscripción de su matrícula en el Registro de Empresas y Actividades de Transporte.","Todas son correctas."],"correcta":2},{"id":116,"tema":"Normativa y seguridad vial","pregunta":"Tendrán consideración de infracción grave:","opciones":["Conductas referidas a la conducción negligente.","Conductas referidas a la conducción diligente.","Conductas referidas a la conducción temeraria.","a) y c) son correctas."],"correcta":0},{"id":117,"tema":"Transporte sanitario","pregunta":"Las autorizaciones de transporte otorgadas conforme a la orden PRE/1435/2013:","opciones":["Habilitan para realizar transporte en todo el territorio de la Comunidad Autónoma.","Habilitan para realizar transporte en todo el territorio del Estado, sin limitaciones respecto a su radio de acción.","Habilitan para realizar transporte en todo el territorio del Estado, con limitaciones respecto a su radio de acción","Habilitan para realizar transporte en todo el territorio de la Unión Europea, sin limitaciones respecto a su radio de acción."],"correcta":1},{"id":118,"tema":"Transporte sanitario","pregunta":"Los vehículos de transporte sanitario deben cumplir las siguientes exigencias en relación al vehículo:","opciones":["Neumáticos de invierno, o en su defecto cadenas para hielo y nieve, al menos para el periodo comprendido entre octubre y marzo, ambos incluidos.","Vehículo con potencia fiscal, suspensión y sistemas de freno adaptados a la reglamentación vigente para el transporte de personas.","Indicadores intermitentes de movimiento.","Todas son incorrectas."],"correcta":1},{"id":119,"tema":"Mecánica del vehículo","pregunta":"Las funciones que cumple el circuito de engrase en el motor son las siguientes: (Indique la respuesta correcta)","opciones":["Disminuir el rozamiento entre los órganos mecánicos móviles con el fin de alargar la vida útil del motor y de evitar pérdidas de potencia por rozamiento.","Asegurar la limpieza del motor impidiendo la formación de depósitos y arrastrando las micropartículas que se desprenden del funcionamiento particular del motor.","Colaborar con los segmentos en la acción de sellado del cilindro evitando pérdidas de potencia por fugas de compresión.","Todas son correctas."],"correcta":3},{"id":120,"tema":"Electricidad y vehículo eléctrico","pregunta":"Las características principales de las baterías están marcadas en su exterior. Analizando 12V/200 A/40 Ah, deducimos que:","opciones":["12V hace referencia al voltaje de la batería.","200A indica la capacidad mínima de corriente que puede suministrar.","40 Ah indica la capacidad de corriente nominal que puede suministrar durante un período continuado de un minuto.","a) y c) son correctas."],"correcta":0},{"id":121,"tema":"Sanitario y SVB","pregunta":"Antes de la elección del tablero espinal para la inmovilización y traslado de una persona paciente, ¿qué recomendación tenemos que tener en cuenta?","opciones":["Su utilización en traslados no se puede prolongar mucho en el tiempo, ya que puede favorecer la aparición de lesiones por compresión.","No está permitida su utilización en edades pediátricas, ya que pueden producir lesiones.","No se puede utilizar en mujeres embarazadas, al ser muy duro. Se inmovilizará siempre con colchón de vacío.","Todas son correctas."],"correcta":0},{"id":122,"tema":"Sanitario y SVB","pregunta":"La persona técnica aplicará una solución antiséptica en caso de realizar una toracocentesis con catéter en una persona adulta durante una emergencia. ¿Podrías indicar cuál es la vía principal de acceso para realizar esta técnica?","opciones":["3º espacio intercostal a nivel de la línea media esternal.","2º espacio intercostal a nivel de la línea media clavicular.","2º espacio intercostal a nivel de la línea media axilar.","3º espacio intercostal a nivel de la línea media clavicular."],"correcta":1},{"id":123,"tema":"Sanitario y SVB","pregunta":"¿En qué posición se debe encontrar una persona al que hay que colocarle un collarín cervical?","opciones":["Decúbito prono o decúbito supino.","Decúbito supino o decúbito lateral.","Sedestación o decúbito supino.","Decúbito supino exclusivamente."],"correcta":2},{"id":124,"tema":"Vías y carreteras","pregunta":"En la clasificación de la Red de Carreteras del País Vasco, la Red Funcional se compone de tres tipos de redes, según su funcionalidad:","opciones":["Red de Interés Preferente, Red Básica y Red Comarcal.","Red Nacional, Red Comarcal y Red Local.","Red de Interés Preferente, Red de Interés Secundario y Red de Interés terciario.","Red de Interés General, Red Básica y Red Comarcal."],"correcta":0},{"id":125,"tema":"Sanitario y SVB","pregunta":"El modo GATEWAY de la emisora del vehículo, en caso de un IMV, nos va a permitir:","opciones":["Que la emisora del vehículo ejerza de repetidor y de esta manera suplir posibles carencias de cobertura.","Que la emisora pueda indicar, por medio de coordenadas, la localización del incidente.","Tener una comunicación directa con el Centro Coordinador (CC), mediante la creación de un PATCH.","Localizar el canal correspondiente en el talkie dependiendo de la responsabilidad a desempeñar en el IMV y según instrucciones del CC."],"correcta":0},{"id":126,"tema":"Normativa y seguridad vial","pregunta":"¿Qué luz de un semáforo significa que los vehículos deben detenerse, a no ser que cuando se encienda el vehículo esté tan cerca del lugar de retención que no pueda detenerse antes del semáforo en condiciones de seguridad?","opciones":["Una luz roja intermitente.","Una luz roja no intermitente.","Una luz amarilla intermitente.","Una luz amarilla no intermitente."],"correcta":3},{"id":127,"tema":"Sanitario y SVB","pregunta":"Si tenemos que realizar la valoración inicial en una niña o un niño de 4 años según el protocolo asistencial general SVB, seguiremos el siguiente protocolo:","opciones":["Realizaríamos el ABCDE.","Realizaríamos el ECG.","Realizaríamos el ABC.","Realizaríamos el TEP."],"correcta":3},{"id":128,"tema":"Mecánica del vehículo","pregunta":"La función del disco de embrague:","opciones":["Se encarga de presionar el diafragma del embrague cuando la persona conductora pisa el pedal.","Empujar al plato contra el disco o liberarlo cuando se acciona el pedal.","Transmitir el movimiento del motor a la caja.","Todas son correctas."],"correcta":2},{"id":129,"tema":"Transporte sanitario","pregunta":"Las ambulancias clase C son:","opciones":["Aquellas destinadas a proporcionar soporte vital avanzado.","Aquellas destinadas a proporcionar soporte vital básico y atención sanitaria inicial.","Aquellas destinadas al transporte de pacientes en camilla.","Aquellas destinadas al transporte colectivo, acondicionadas para el transporte conjunto de personas enfermas cuyo traslado no revista carácter de urgencia."],"correcta":0},{"id":130,"tema":"Normativa y seguridad vial","pregunta":"Será INCOMPATIBLE con la obligatoria atención permanente a la conducción el uso, por parte de quien conduce con el vehículo en movimiento, de...","opciones":["Monitores para la visión de acceso o bajada de peatones.","Las cámaras de maniobra trasera.","El dispositivo GPS aunque no se manipule.","Pantallas con acceso a internet."],"correcta":3},{"id":131,"tema":"Mecánica del vehículo","pregunta":"Es fundamental que los vehículos que estén circulando tengan constancia de nuestra presencia y maniobras. Para ello, el automóvil dispone de:","opciones":["Claxon y luces de posición delanteras y traseras.","Luces de intermitencia, luces de freno y marcha atrás.","a) y b) son correctas.","a) y b) son falsas."],"correcta":2},{"id":132,"tema":"Transporte sanitario","pregunta":"Es un requisito para el otorgamiento de la certificación técnico-sanitaria:","opciones":["El vehículo deberá estar matriculado y habilitado para circular y no podrá superar la antigüedad de ocho años, contados desde su primera matriculación.","Deberán hallarse vigentes las dos últimas inspecciones técnicas periódicas que, con arreglo a las normas vigentes en materia de industria, legalmente corresponda realizar en relación con el vehículo.","El vehículo deberá cumplir las condiciones técnico sanitarias que para la clase de vehículos sanitarios a que pertenezca se exigen en el Real Decreto 836/2012, de 25 de mayo.","Todas son correctas."],"correcta":2},{"id":133,"tema":"Mecánica del vehículo","pregunta":"Señala la respuesta INCORRECTA. Los reductores de frenada más habituales son los siguientes:","opciones":["Reductores de presión dependientes de la deceleración.","Reductores de presión dependientes de la carga.","Reductores de presión dependientes de la velocidad.","Reductores de presión dependientes de la presión."],"correcta":2},{"id":134,"tema":"Mecánica del vehículo","pregunta":"¿Qué es la cilindrada de motor?","opciones":["Es la capacidad volumétrica que tiene la suma de todos sus cilindros.","Es la diferencia que existe en este tiempo con respecto al motor de explosión.","Es el volumen unitario de un solo cilindro.","Es la relación de compresión expresada con un número."],"correcta":0},{"id":135,"tema":"Electricidad y vehículo eléctrico","pregunta":"Señala la respuesta INCORRECTA. El circuito de encendido tiene como función producir una chispa eléctrica en cada una de las bujías en el momento oportuno y con la suficiente energía para inflamar la mezcla del interior del cilindro. Está compuesto por:","opciones":["Bujías.","Sistema de mando.","Batería.","Relé."],"correcta":3},{"id":136,"tema":"Sanitario y SVB","pregunta":"La canalización de una vía venosa periférica consiste en la punción transcutánea de la vena, ¿con qué material?","opciones":["Con una aguja tipo angiocatéter.","Con una aguja rígida, tipo angiocatéter, mariposa o aguja conectada a una jeringuilla.","Con una aguja rígida, tipo angiocatéter, mariposa o Abbocath.","Con una aguja tipo angiocatéter o mariposa."],"correcta":1},{"id":137,"tema":"Electricidad y vehículo eléctrico","pregunta":"En relación con los motores de corriente continua brushless, ¿cuál de las siguientes afirmaciones es correcta? :","opciones":["El rotor está formado por bobinas alimentadas directamente por corriente continua.","El estator incorpora imanes permanentes y el rotor bobinas alimentadas por corriente alterna.","El rotor incorpora imanes permanentes y el estator contiene bobinas alimentadas por impulsos de corriente continua.","El funcionamiento se basa en escobillas que transmiten la corriente al rotor."],"correcta":2},{"id":138,"tema":"Mecánica del vehículo","pregunta":"Los turismos se pueden clasificar por tipos, según su modalidad. ¿Cuáles son las distintas modalidades que se conocen?","opciones":["Coupé, Familiar, Limusina, Cabriolet, Berlina, Todoterreno, Sport, Monovolumen, Compacto y Pick-up.","Coupé, Cabriolet, Berlina, Todoterreno, Biplaza, Monovolumen, Compacto, Limusina y Pick-up.","Familiar, Limusina, Cabriolet, Berlina, Todoterreno, Sport, Monovolumen, Compacto, Ambulancia y Pick-up.","Coupé, Familiar, Limusina, Cabriolet, Berlingo, Todoterreno, Sport, Monovolumen, Compacto y Pick-up."],"correcta":0},{"id":139,"tema":"Sanitario y SVB","pregunta":"Según el protocolo asistencial en hipoglucemia SVB, ¿cuáles son las posibles complicaciones que podemos encontrar cuando atendemos a una persona paciente?","opciones":["ACVA e insuficiencia respiratoria.","Convulsiones, focalidad neurológica, arritmia cardiaca y aspiración.","IAM y ACVA.","Ninguna es correcta."],"correcta":1},{"id":140,"tema":"Sanitario y SVB","pregunta":"¿Qué ventajas tiene la colocación de una vía intraósea sobre una vía intravenosa?","opciones":["No tiene ninguna ventaja la colocación de una sobre la otra.","No tiene ventajas, sino desventajas, ya que no se puede perfundir sangre.","Tiene la ventaja de ser de fácil colocación ya que se puede insertar en cualquier hueso y en cualquier zona en caso de emergencia.","Tiene la ventaja de no colapsar en situaciones de hipovolemia o vasoconstricción periférica."],"correcta":3},{"id":141,"tema":"Sanitario y SVB","pregunta":"Ante una obstrucción grave de la vía aérea por cuerpo extraño en una/un lactante, con tos inefectiva y consciente, tras los golpes en la espalda, nuestra actuación será la siguiente:","opciones":["5 compresiones torácicas.","5 compresiones abdominales.","Comprobación de la respiración.","Iniciar RCP."],"correcta":0},{"id":142,"tema":"Vías y carreteras","pregunta":"¿Cómo se denomina la carretera entre Cruces y Erletxe que discurre por el Puente Rontegi?","opciones":["N-635.","N‐636.","N‐637.","N‐638."],"correcta":2},{"id":143,"tema":"Sanitario y SVB","pregunta":"¿En qué casos está contraindicado el sondaje gástrico?","opciones":["En pacientes que hayan ingerido sustancias medicamentosas.","En pacientes con disminución del nivel de consciencia, sin aislar la vía aérea previamente.","En pacientes con lesión medular.","Todas son correctas."],"correcta":1},{"id":144,"tema":"Normativa y seguridad vial","pregunta":"Conduciendo un vehículo por una vía que tiene situado su límite máximo de velocidad en 90 kilómetros por hora a más de 162 kms por hora, incurrirá en una multa y pérdida de puntos:","opciones":["Multa de 600 € y 4 puntos.","Multa de 500 € y 6 puntos.","Multa de 400 € y 6 puntos.","Multa de 600 € y 6 puntos."],"correcta":3},{"id":145,"tema":"Sanitario y SVB","pregunta":"En caso de un IMV en el metro de Bilbao, si tenemos que acceder a los túneles para atender a las víctimas, sólo se intervendrá si:","opciones":["La información de Metro-Bilbao sobre las catenarias y evacuación de gases y humos es favorable.","Si la persona al mando del cuerpo de bomberos considera la zona como segura.","Nunca accederemos a los túneles en un IMV.","a) y b) son correctas."],"correcta":3},{"id":146,"tema":"Mecánica del vehículo","pregunta":"El automóvil puede llegar a disponer de los siguientes airbags:","opciones":["De la persona que conduce y copiloto.","De las personas pasajeras de los asientos traseros.","De techo y laterales.","Todas son correctas."],"correcta":3},{"id":147,"tema":"Transporte sanitario","pregunta":"La REVOCACIÓN de la certificación técnico-sanitaria procederá cuando se produzca alguna de las siguientes circunstancias.","opciones":["Que el vehículo supere la antigüedad de ocho años.","Que el vehículo no cumpla las condiciones técnico sanitarias que para la clase de vehículos sanitarios a que pertenezca se exigen en el Real Decreto 836/2012, de 25 de mayo.","a) y b) son correctas.","a) y b) son incorrectas."],"correcta":1},{"id":148,"tema":"Electricidad y vehículo eléctrico","pregunta":"¿Cuál es el tipo de verificación de motores eléctricos en la que se realiza el diagnóstico sin desmontar ningún componente del vehículo, con el vehículo en reposo en el taller, contacto conectado y mediante conexión al sistema OBDII (On-Board Diagnostics II)?","opciones":["Verificación dinámica en banco de pruebas","Verificación estática con aparato de diagnóstico","Verificación mecánica por desmontaje","Verificación funcional en carretera"],"correcta":1},{"id":149,"tema":"Normativa y seguridad vial","pregunta":"La actuación de los equipos de los servicios de urgencia:","opciones":["Deberá procurar en todo momento la menor afectación posible sobre el resto de la circulación.","Ocupará el mínimo posible de la calzada.","Seguirá las instrucciones que imparta el organismo autónomo Jefatura Central de Tráfico o, en su caso, la autoridad autonómica o local responsable de la regulación del tráfico.","Todas son correctas."],"correcta":3},{"id":150,"tema":"Mecánica del vehículo","pregunta":"A la hora de diseñar las carrocerías, aparte de los criterios puramente estéticos, ¿qué otros criterios mucho más importantes acerca de la seguridad se deben tener en cuenta?","opciones":["Vibraciones, durabilidad, aerodinámica, deformabilidad y rigidez.","Rigidez, ruptura, vibraciones, durabilidad y aerodinámica.","Fragilidad, aerodinámica, vibraciones, deformabilidad y rigidez.","Fragilidad, aerodinámica, oscilaciones, deformabilidad y rigidez."],"correcta":0},{"id":151,"tema":"Mecánica del vehículo","pregunta":"Para que el sistema de la dirección funcione correctamente, las ruedas directrices deben cumplir determinadas condiciones geométricas denominadas normalmente cotas de la dirección. Las cotas del sistema de la dirección son las siguientes:","opciones":["Ángulo de caída, de freno, de avance y divergencia.","Ángulo de salida, de subida, de avance y concurrencia.","Ángulo de caída, de salida, de avance y convergencia.","Ángulo de avance, de freno, de caída y convergencia."],"correcta":2},{"id":152,"tema":"Transporte sanitario","pregunta":"Los vehículos de transporte sanitario deben cumplir las siguientes exigencias en relación de la célula sanitaria:","opciones":["Medidas de isotermia e insonorización aplicadas al habitáculo de la persona que conduce.","Puerta lateral izquierda y puerta trasera con apertura suficiente para permitir el fácil acceso de la persona paciente.","Lunas translúcidas. En el caso de los vehículos de transporte colectivo podrán optar por otro dispositivo que asegure eventualmente la intimidad de la persona paciente.","a) y c) son correctas."],"correcta":2},{"id":153,"tema":"Normativa y seguridad vial","pregunta":"En caso de circular por una carretera convencional con nuestra ambulancia y no se pueda alcanzar la velocidad mínima exigida y exista peligro de alcance, ¿qué deberemos de hacer?","opciones":["Abandonar el vial en la primera salida.","Está prohibido, con lo que tendremos que circular siempre a la velocidad indicada.","Se deben utilizar la luz o señal de emergencia.","Se deberá estacionar el vehículo en el arcén y tomar las medidas oportunas."],"correcta":2},{"id":154,"tema":"Sanitario y SVB","pregunta":"¿Qué tipo de documento es el informe de asistencia?","opciones":["Documento con toda la información clínica de la persona paciente.","No es un solo documento sino varios.","Toda la documentación que se genera durante la prestación del servicio, incluyendo también la que no hace referencia a la asistencia sanitaria prestada.","b) y c) son correctas."],"correcta":0},{"id":155,"tema":"Sanitario y SVB","pregunta":"¿En qué dos posiciones podemos colocar a una persona que tiene problemas respiratorios?","opciones":["Posición de Fowler y Morestín.","Posición de Trendelemburg y Morestín.","Posición de Anti-Trendelemburg y Morestín.","Posición de Fowler y Sims."],"correcta":0},{"id":156,"tema":"Transporte sanitario","pregunta":"Señala la respuesta INCORRECTA. Para la obtención de la certificación técnico sanitaria será necesario presentar:","opciones":["Permiso de circulación del vehículo.","Número de bastidor del vehículo.","Ficha de inspección técnica del vehículo.","Memoria referida al vehículo en la que consten sus características técnicas y equipamiento técnico-sanitario y dotación de personal."],"correcta":1},{"id":157,"tema":"Normativa y seguridad vial","pregunta":"Señale la afirmación correcta:","opciones":["Tendrán la consideración de infracción grave arrojar a la vía o en sus inmediaciones cualquier objeto que pueda dar lugar a la producción de incendios.","Tendrán la consideración de infracción muy grave arrojar a la vía o en sus inmediaciones cualquier objeto que pueda dar lugar a la producción de incendios.","Tendrán la consideración de infracción muy grave arrojar a la vía o en sus inmediaciones cualquier objeto que, en general, pueda poner en peligro la seguridad vial.","Tendrán la consideración de infracción leve arrojar a la vía o en sus inmediaciones cualquier objeto que en general, pueda poner en peligro la seguridad vial."],"correcta":0},{"id":158,"tema":"Sanitario y SVB","pregunta":"Mientras realizamos la RCP y a la hora de realizar la ventilación en un niño o una niña de 2 años, la insuflación tendrá una duración de:","opciones":["1 segundo.","0,5 segundos, para minimizar el tiempo sin realizar masaje cardiaco.","2 segundos.","1,5-2 segundos."],"correcta":0},{"id":159,"tema":"Sanitario y SVB","pregunta":"Si tenemos que valorar a un niño o una niña de 5 años según el Índice de Trauma Pediátrico (ITP) en el protocolo asistencial en trauma grave SVB, ¿qué puntos tendremos que tener en cuenta?","opciones":["Vía aérea, TAS, SNC y heridas.","Vía aérea, TAS, SNC, heridas, fracturas y peso.","Vía aérea, TAS, SNC, heridas, fracturas, peso y edad.","Vía aérea, heridas, fracturas y peso."],"correcta":1},{"id":160,"tema":"Mecánica del vehículo","pregunta":"En cuanto a la identificación del neumático, la medida “155/70 R 13” indica:","opciones":["El primer número (155) indica el ancho del neumático en milímetros. El segundo número (70) indica que la distancia de la cubierta desde la banda de rodadura hasta el talón es de un 70% de la anchura del neumático. La letra R indica que se trata de una llanta con estructura circular. El número 13 indica el radio de la llanta medido desde los asientos de los talones y expresado en milímetros.","El primer número (155) indica el ancho del neumático en milímetros. El segundo número (70) indica que la distancia de la cubierta desde la banda de rodadura hasta el talón es de un 70% de la anchura del neumático. La letra R indica que se trata de una cubierta con estructura radial. El número 13 indica el diámetro de la llanta medido desde los asientos de los talones y expresado en pulgadas.","El primer número (155) indica el ancho del neumático en pulgadas. El segundo número (70) indica que la distancia de la cubierta desde la banda de rodadura hasta el talón es de un 70% de la largura del neumático. La letra R indica que se trata de una llanta con estructura radial. El número 13 indica el radio de la llanta medido desde los asientos de los talones y expresado en milímetros.","El primer número (155) indica el ancho del neumático en pulgadas. El segundo número (70) indica que la distancia de la cubierta desde la banda de rodadura hasta el talón es de un 70% de la largura del neumático. La letra R indica que se trata de una cubierta con estructura circular. El número 13 indica el diámetro de la llanta medido desde los asientos de los talones y expresado en pulgadas."],"correcta":1},{"id":161,"tema":"Transporte sanitario","pregunta":"En las certificaciones técnico-sanitarias deberá constar:","opciones":["La titularidad, domicilio indicado en el permiso de circulación, matrícula, clase y antigüedad del vehículo a que estén referidas.","La titularidad, titulación acreditativa del personal y matrícula del vehículo.","La titularidad, titulación acreditativa del personal, matrícula, clase y antigüedad del vehículo a que estén referidas, así como la fecha de expedición y renovación del certificado.","La titularidad, domicilio indicado en el permiso de circulación, matrícula, número de bastidor, clase y antigüedad del vehículo a que estén referidas, así como la fecha de expedición y renovación del certificado."],"correcta":3},{"id":162,"tema":"Transporte sanitario","pregunta":"Para que un vehículo pueda ser adscrito a una autorización de transporte sanitario, deberá resultar acreditado que se encuentra provisto de:","opciones":["Certificación técnico-sanitaria en vigor y que su titular dispone de un vehículo, que puede ser en propiedad o arrendamiento financiero.","Certificación de transporte en vigor y que su titular dispone de un vehículo, que puede ser en propiedad o arrendamiento financiero.","Certificación técnico-sanitaria en vigor y que su titular dispone de un vehículo, en propiedad. No se pueden adscribir los vehículos en arrendamiento financiero.","Certificación de transporte en vigor y que su titular dispone de un vehículo, en propiedad. No se pueden adscribir los vehículos en arrendamiento financiero."],"correcta":0},{"id":163,"tema":"Sanitario y SVB","pregunta":"¿Cómo se denomina el método no invasivo que se utiliza para valorar la eficacia de la ventilación alveolar, midiendo la concentración de dióxido de carbono en el aire exhalado?","opciones":["Capnometría.","Cooximetría.","SpMet.","SpO."],"correcta":0},{"id":164,"tema":"Sanitario y SVB","pregunta":"A una persona paciente que haya que colocarle una sonda nasogástrica, utilizaremos la siguiente postura:","opciones":["Posición de Morestín.","Decúbito dorsal.","Posición de Fowler.","Posición de Roser."],"correcta":2},{"id":165,"tema":"Sanitario y SVB","pregunta":"A la hora de hacer un RCP y al situar el talón de la mano sobre el pecho, ¿cuál es el sitio correcto?","opciones":["Sobre las costillas.","Sobre la mitad inferior del esternón.","Sobre la mitad superior del esternón.","En el centro del esternón."],"correcta":1},{"id":166,"tema":"Normativa y seguridad vial","pregunta":"Como norma general, ¿para qué sirve la luz de gálibo?","opciones":["Indica la altura del vehículo.","Indica la anchura del vehículo.","Indica la largura del vehículo.","Indican la presencia del vehículo mediante la reflexión de luz."],"correcta":1},{"id":167,"tema":"Transporte sanitario","pregunta":"La certificación técnico sanitaria provisional tendrá una validez máxima de:","opciones":["Nueve meses.","Tres meses.","Un año.","Dos años."],"correcta":1},{"id":168,"tema":"Conducción y dinámica","pregunta":"¿Qué acciones debemos de realizar para reducir los efectos del viento lateral mientras conducimos?","opciones":["Sujetar el volante con firmeza y tirar de él a favor del viento.","Situarnos de manera lateral a un vehículo voluminoso que nos pueda hacer de pantalla.","Sujetar el volante con firmeza y tirar de él contra el viento.","Aumentar la velocidad si el viento nos hace contra."],"correcta":2},{"id":169,"tema":"Sanitario y SVB","pregunta":"¿Quién realiza el triaje básico en un IMV?","opciones":["El personal de enfermería.","El personal de medicina: responsable del tratamiento y Nagusi.","La persona técnica del equipo de emergencias si es la primera persona en llegar.","Ninguna es correcta."],"correcta":2},{"id":170,"tema":"Sanitario y SVB","pregunta":"Antes de movilizar a una persona paciente es necesario tener en cuenta los siguientes aspectos:","opciones":["El personal con el que se cuenta para realizar la movilización de la persona paciente.","El lugar y la posición de la persona paciente, la situación y la gravedad de las lesiones que presenta.","La valoración de la escena y la aplicación de la conducta PAS.","Todas son correctas."],"correcta":3},{"id":171,"tema":"Mecánica del vehículo","pregunta":"¿Qué dos tipos de refrigeración existen?","opciones":["Refrigeración por aceite y refrigeración mediante valvulina.","Refrigeración por aire y refrigeración mediante líquido refrigerante.","Refrigeración por aire y refrigeración mediante valvulina.","Refrigeración por aceite y refrigeración mediante líquido refrigerante."],"correcta":1},{"id":172,"tema":"Transporte sanitario","pregunta":"Los vehículos de transporte sanitario deben cumplir las siguientes exigencias en relación a la identificación y señalización:","opciones":["La inscripción trasera en caso de que exista, se realizará en sentido inverso para que pueda ser leído por reflexión.","Señalización luminosa y acústica de preferencia de paso ajustada a lo dispuesto en la reglamentación vigente.","Identificación exterior que permita distinguir claramente que se trata de una ambulancia, mediante la inscripción de la palabra «Ambulancia» en el lateral del vehículo.","a) y b) son correctas."],"correcta":1},{"id":173,"tema":"Mecánica del vehículo","pregunta":"¿De qué tres partes consta la biela?","opciones":["El brazo, el cuerpo y la cabeza.","El brazo, el cuerpo y el pie.","El pie, el cuerpo y la cabeza.","El pie, la cabeza y el pistón."],"correcta":2},{"id":174,"tema":"Normativa y seguridad vial","pregunta":"¿Cuál es el lugar más peligroso para la producción de accidentes en las carreteras?","opciones":["Se producen más accidentes en rectas que en curvas.","Se producen más accidentes en curvas que en rectas.","Se producen tantos accidentes en rectas como en curvas.","Se producen más accidentes en autovías que en carreteras convencionales."],"correcta":0},{"id":175,"tema":"Sanitario y SVB","pregunta":"¿Qué acciones sanitarias están permitidas realizar sobre los heridos en un IMV no convencional, en la zona roja, de acceso restringido a grupo de seguridad?","opciones":["Ninguna hasta que la escena sea segura.","Colocación de cintas de colores para realizar el triaje.","Exclusivamente colocación de apósitos hemostáticos para cohibir hemorragias exsanguinantes.","Torniquetes, Posición Lateral de Seguridad o uso de cánulas oro o nasofaríngeas."],"correcta":3},{"id":176,"tema":"Mecánica del vehículo","pregunta":"La función de los trapecios es:","opciones":["Mejorar el guiado neumático.","Limitar las fuerzas laterales y mejorar la adherencia.","Limitar los movimientos longitudinales en los elementos elásticos cuando se producen aceleraciones y retenciones.","Evitar el balanceo del vehículo en su paso por curvas."],"correcta":0},{"id":177,"tema":"Sanitario y SVB","pregunta":"¿Cuál es la definición de permeación cuando hablamos de un medicamento?","opciones":["Es la absorción de un medicamento a través de las capas de la piel y su acceso al torrente sanguíneo atravesando la membrana de un vaso sanguíneo.","Es el paso del medicamento por el hígado antes de su excreción.","Es la administración del medicamento directamente dentro del organismo, bien de forma intravenosa, bien de forma extravasal.","Cuando la absorción se produce, exclusivamente, por difusión pasiva a través de las membranas de los bronquios, bronquiolos y alvéolos."],"correcta":0},{"id":178,"tema":"Sanitario y SVB","pregunta":"A la hora de realizar la valoración de una persona paciente con un trauma grave sangrante y siguiendo el protocolo asistencial en el trauma grave sangrante SVB, este se realizará siguiendo el siguiente orden:","opciones":["Control hemorragias externas masivas - Vía aérea + Control cervical - Ventilación - Circulación - Valoración Neurológica - Exposición.","Vía aérea+Control cervical - Ventilación - Circulación - Valoración Neurológica - Exposición.","Vía aérea+control cervical - Ventilación - Circulación+Control hemorragias externas masivas - Valoración Neurológica - Exposición.","Ninguna es correcta."],"correcta":0},{"id":179,"tema":"Sanitario y SVB","pregunta":"Durante una RCP en una persona adulta, en la secuencia de uso de un DEA, en el momento de colocar los parches, cuando hay dos personas reanimadoras, ¿cuál es la opción correcta?","opciones":["Se deben detener las maniobras de RCP mientras se colocan los parches.","Es necesario que nadie toque a la víctima mientras se colocan los parches.","Se deben continuar las maniobras de RCP mientras se colocan los parches.","a) y b) son correctas."],"correcta":2},{"id":180,"tema":"Mecánica del vehículo","pregunta":"Los tipos de taqués existentes son los siguientes:","opciones":["Taqués fijos y taqués hidráulicos.","Taqués fijos, taqués con reglaje de altura y taqués hidráulicos.","Taqués fijos, taqués sin reglaje y taqués hidráulicos","Taqués fijos y taqués con reglaje de anchura"],"correcta":1},{"id":181,"tema":"Transporte sanitario","pregunta":"Señala la respuesta INCORRECTA. Los vehículos de transporte sanitario, en cuanto a documentos obligatorios, deberán cumplir las siguientes exigencias:","opciones":["Registro de desinfecciones del habitáculo.","Registro de desinfecciones del equipamiento.","Libro de protocolos de actuación vigente.","Libro de reclamaciones."],"correcta":2},{"id":182,"tema":"Mecánica del vehículo","pregunta":"La suspensión por eje rígido, suspensión por eje semirrígido y suspensión independiente son los tipos de suspensión que se recogen dentro de:","opciones":["La suspensión delantera.","La suspensión trasera.","La suspensión hidroneumática.","La suspensión inteligente."],"correcta":1},{"id":183,"tema":"Conducción y dinámica","pregunta":"Conduciendo un vehículo a una velocidad de 90 kms por hora, la distancia de reacción en metros en 1 segundo ¿es de?","opciones":["25 metros.","22 metros.","20 metros.","18 metros."],"correcta":0},{"id":184,"tema":"Sanitario y SVB","pregunta":"Ante una mujer embarazada con preeclampsia que se encuentra en coma y empieza a sufrir convulsiones, ¿qué medicación podemos utilizar para tratar la eclampsia?","opciones":["Lidocaína.","Manitol.","Meperidina.","Sulfato de magnesio."],"correcta":3},{"id":185,"tema":"Normativa y seguridad vial","pregunta":"Si conduciendo una ambulancia un/una agente te solicita que te sometas a una prueba de detección alcohólica o drogas:","opciones":["Puedo negarme mientras esté de servicio.","No puedo negarme si me requiere un/una agente.","Puedo realizarlo acudiendo a un hospital.","Puedo realizarlo al finalizar el servicio."],"correcta":1},{"id":186,"tema":"Normativa y seguridad vial","pregunta":"Quienes hubieran creado sobre la vía algún obstáculo o peligro:","opciones":["Adoptarán las medidas necesarias para que pueda ser advertido por los demás personas usuarias.","a) y c) son correctas.","Deberán hacerlo desaparecer lo antes posible.","Deberán alejarse del obstáculo o peligro y esperar a que lo gestione el organismo autónomo."],"correcta":1},{"id":187,"tema":"Sanitario y SVB","pregunta":"Dentro del material de movilización de una persona paciente encontramos la lona de rescate. Este material tiene las siguientes características:","opciones":["Puede ser rígido o flexible, dependiendo de si se le pueden adherir partes rígidas.","Cuenta con un mecanismo de tijera que permite plegar la estructura cuando no se utiliza.","Está formado únicamente por una lona de plástico sin partes rígidas.","Se utiliza para transportar a lesionados de columna y pelvis. También se le conoce como colchón de vacío."],"correcta":2},{"id":188,"tema":"Transporte sanitario","pregunta":"La dotación de personal mínima de los vehículos destinados a la prestación de los servicios de transporte sanitario es:","opciones":["Las ambulancias no asistenciales de clases A1, deberán contar, al menos, con una persona conductora que ostente, como mínimo, el certificado de profesionalidad de transporte sanitario previsto en el Real Decreto 710/2011, de 20 de mayo y, cuando el tipo de servicio lo requiera, otra persona en funciones de ayudante con la misma cualificación.","Las ambulancias asistenciales de clase C, deberán contar, al menos, con una persona conductora que ostente, como mínimo, el certificado de profesionalidad de transporte sanitario previsto en el Real Decreto 710/2011, de 20 de mayo y, cuando el tipo de servicio lo requiera, otra persona en funciones de ayudante con la misma cualificación.","Las ambulancias no asistenciales de clases A2, deberán contar, al menos, con una persona conductora que ostente, como mínimo, el certificado de profesionalidad de transporte sanitario previsto en el Real Decreto 710/2011, de 20 de mayo y, cuando el tipo de servicio lo requiera, otra persona en funciones de ayudante con la misma cualificación.","a) y c) son correctas."],"correcta":3},{"id":189,"tema":"Mecánica del vehículo","pregunta":"Son los elementos que rozan sobre el disco para reducir su velocidad:","opciones":["Pastillas de freno.","Pinzas de freno.","Discos de freno.","Actuador hidráulico."],"correcta":0},{"id":190,"tema":"Mecánica del vehículo","pregunta":"La varilla de nivel:","opciones":["Dispone de marcas que indican el máximo y mínimo nivel recomendable de aceite.","Se introduce en el motor y su extremo queda sumergido en el cárter.","Se encuentra en todos los vehículos.","Todas son correctas."],"correcta":3},{"id":191,"tema":"Transporte sanitario","pregunta":"Indique la respuesta correcta con respecto a la vigencia de las autorizaciones de transporte público:","opciones":["El visado se realizará cada dos años por el órgano competente para otorgar la autorización, conforme a lo previsto en esta orden y de acuerdo con el calendario que determine la Dirección General de Transporte Terrestre.","El visado se realizará cada tres años por el órgano competente para otorgar la autorización, conforme a lo previsto en esta orden y de acuerdo con el calendario que determine la Dirección General de Transporte Terrestre.","El visado se realizará cada año por el órgano competente para otorgar la autorización, conforme a lo previsto en esta orden y de acuerdo con el calendario que determine la Dirección General de Transporte Terrestre.","El visado se realizará cada cuatro años por el órgano competente para otorgar la autorización, conforme a lo previsto en esta orden y de acuerdo con el calendario que determine la Dirección General de Transporte Terrestre."],"correcta":0},{"id":192,"tema":"Vías y carreteras","pregunta":"¿Cómo se denomina la carretera de acceso al Aeropuerto de Foronda (Vitoria‐ Gasteiz), desde la glorieta de Foronda?","opciones":["N-624.","N-622.","N-621.","N-623."],"correcta":0},{"id":193,"tema":"Electricidad y vehículo eléctrico","pregunta":"En un vehículo moderno, ¿qué función tiene cada UCE?","opciones":["Generar la energía eléctrica necesaria para todo el vehículo.","Controlar y gestionar una parte específica del sistema del vehículo.","Almacenar combustible y regular su distribución al motor.","Transformar la energía mecánica en energía eléctrica."],"correcta":1},{"id":194,"tema":"Electricidad y vehículo eléctrico","pregunta":"En relación con las conexiones y sistemas de alimentación de los motores eléctricos, indica qué tipo de motor es el más utilizado actualmente en los sistemas de tracción de vehículos eléctricos e híbridos:","opciones":["Motores eléctricos monofásicos.","Motores eléctricos trifásicos.","Motores eléctricos bifásicos.","Motores eléctricos tetrafásicos."],"correcta":1},{"id":195,"tema":"Electricidad y vehículo eléctrico","pregunta":"En el Modo II de funcionamiento de un motor eléctrico de un vehículo:","opciones":["El vehículo avanza con revoluciones positivas y el par actúa en el mismo sentido.","El vehículo permanece detenido sin generación de par motor.","El vehículo retrocede, presentando revoluciones negativas y el par se ejerce en sentido contrario.","El vehículo solo funciona con energía almacenada en la batería sin movimiento del motor."],"correcta":2},{"id":196,"tema":"Electricidad y vehículo eléctrico","pregunta":"La tensión eléctrica se define como:","opciones":["La cantidad de electrones que circulan por un conductor en un segundo.","La oposición que presenta un material al paso de la corriente eléctrica.","La diferencia de potencial eléctrico que existe entre dos puntos de un circuito.","La energía total consumida por un aparato eléctrico en funcionamiento."],"correcta":2},{"id":197,"tema":"Electricidad y vehículo eléctrico","pregunta":"La ley de Ohm es una ley fundamental de la electricidad que relaciona:","opciones":["La tensión, intensidad y resistencia.","La tensión, potencia y energía.","La tensión e intensidad.","La tensión y resistencia."],"correcta":0},{"id":198,"tema":"Electricidad y vehículo eléctrico","pregunta":"Si una batería de 12V y con una capacidad de 60 Ah, si está cargada al 100%, ¿cuánto es capaz de suministrar?","opciones":["130 amperios durante una hora.","60 amperios durante 1 hora.","10 amperios durante 4 horas.","5 amperios durante 5 horas."],"correcta":1},{"id":199,"tema":"Electricidad y vehículo eléctrico","pregunta":"¿En qué principio se basa el funcionamiento del rotor en un motor eléctrico asíncrono?","opciones":["En corrientes eléctricas estáticas presentes en el rotor y el estator.","El principio de inducción electromagnética descrito por Faraday.","En campos magnéticos permanentes del rotor.","En la conversión directa de energía térmica en energía mecánica."],"correcta":1},{"id":200,"tema":"Electricidad y vehículo eléctrico","pregunta":"La base de funcionamiento de los motores eléctricos reside en:","opciones":["Las leyes de termodinámica.","Las leyes de electromagnetismo.","Las leyes de la electrostática.","Ninguna respuesta es correcta."],"correcta":1}];</script>
+<script>
+/* ==========================================================================
+   Batería CVE — lógica de la aplicación
+   Las preguntas llegan en window.PREGUNTAS (inyectadas por tools/construir.py).
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+  var Q = window.PREGUNTAS || [];
+  var LETTERS = ['a', 'b', 'c', 'd'];
+  var TEMAS = [];
+  (function () {
+    var seen = {};
+    Q.forEach(function (q) { if (!seen[q.tema]) { seen[q.tema] = 1; TEMAS.push(q.tema); } });
+    TEMAS.sort();
+  })();
+
+  var byId = {};
+  Q.forEach(function (q) { byId[q.id] = q; });
+
+  /* ---------------------------------------------------------------- utils */
+  var $ = function (id) { return document.getElementById(id); };
+
+  function norm(s) {
+    return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function shuffle(a) {
+    var arr = a.slice();
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  function fmtTime(ms) {
+    var s = Math.max(0, Math.round(ms / 1000));
+    var m = Math.floor(s / 60);
+    return m + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  function fmtDate(ts) {
+    var d = new Date(ts);
+    return d.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' }) + ' · ' +
+           d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  function confirmDlg(title, text, onYes) {
+    var dlg = $('confirmDlg');
+    $('dlgTitle').textContent = title;
+    $('dlgText').textContent = text;
+    var yes = $('dlgYes'), no = $('dlgNo');
+    function cleanup() { yes.onclick = null; no.onclick = null; }
+    yes.onclick = function () { cleanup(); dlg.close(); onYes(); };
+    no.onclick = function () { cleanup(); dlg.close(); };
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+    else if (window.confirm(title + '\n' + text)) { cleanup(); onYes(); }
+  }
+
+  /* ------------------------------------------------------------ almacén */
+  var KEY = 'bateriaCVE.v1';
+  var DEFAULTS = {
+    stats: {},          // id -> {ok:n, ko:n, last:'ok'|'ko'}
+    marcadas: [],
+    run: null,
+    history: [],        // [{ts, mode, total, ok, ms}]
+    cfg: {
+      theme: 'auto', shuffleOpts: false, shuffleQs: false,
+      auto: false, vibrate: true, test: 20, examN: 50, examMin: 50, pass: 50
+    }
+  };
+
+  var S = load();
+
+  function load() {
+    var base = JSON.parse(JSON.stringify(DEFAULTS));
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return base;
+      var data = JSON.parse(raw);
+      if (data && typeof data === 'object') {
+        if (data.stats) base.stats = data.stats;
+        if (Array.isArray(data.marcadas)) base.marcadas = data.marcadas;
+        if (Array.isArray(data.history)) base.history = data.history;
+        if (data.run) base.run = data.run;
+        if (data.cfg) Object.keys(base.cfg).forEach(function (k) {
+          if (data.cfg[k] !== undefined) base.cfg[k] = data.cfg[k];
+        });
+      }
+    } catch (e) { /* almacenamiento no disponible o corrupto: valores por defecto */ }
+    return base;
+  }
+
+  var saveTimer = null;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try { localStorage.setItem(KEY, JSON.stringify(S)); }
+      catch (e) { /* modo privado o cuota llena: seguimos en memoria */ }
+    }, 120);
+  }
+
+  function stat(id) {
+    if (!S.stats[id]) S.stats[id] = { ok: 0, ko: 0, last: null };
+    return S.stats[id];
+  }
+
+  /* ------------------------------------------------------- selecciones */
+  function idsFalladas() {
+    return Q.filter(function (q) { var s = S.stats[q.id]; return s && s.last === 'ko'; })
+            .map(function (q) { return q.id; });
+  }
+  function idsNuevas() {
+    return Q.filter(function (q) { return !S.stats[q.id]; }).map(function (q) { return q.id; });
+  }
+  function idsDominadas() {
+    return Q.filter(function (q) { var s = S.stats[q.id]; return s && s.last === 'ok'; })
+            .map(function (q) { return q.id; });
+  }
+
+  /* ------------------------------------------------------------- vistas */
+  var VIEWS = ['home', 'quiz', 'result', 'list', 'stats', 'settings'];
+  var view = 'home';
+
+  function show(name, opts) {
+    opts = opts || {};
+    view = name;
+    VIEWS.forEach(function (v) { $('v-' + v).classList.toggle('hidden', v !== name); });
+
+    var inQuiz = name === 'quiz';
+    $('quizbar').classList.toggle('hidden', !inQuiz);
+    $('tabbar').classList.toggle('hidden', inQuiz);
+    $('btnMark').classList.toggle('hidden', !inQuiz);
+    $('timer').classList.toggle('hidden', !(inQuiz && run && run.mode === 'examen'));
+    $('btnBack').classList.toggle('hidden', name === 'home');
+
+    var titles = {
+      home: 'Batería CVE', quiz: (run && run.title) || 'Test',
+      result: 'Resultado', list: 'Preguntas', stats: 'Progreso', settings: 'Ajustes'
+    };
+    $('title').textContent = titles[name];
+    if (inQuiz && run) {
+      $('title').textContent = run.title + ' · ' + (run.i + 1) + '/' + run.ids.length;
+    }
+
+    document.querySelectorAll('.tab').forEach(function (t) {
+      if (t.dataset.view === name) t.setAttribute('aria-current', 'page');
+      else t.removeAttribute('aria-current');
+    });
+
+    if (name === 'home') renderHome();
+    if (name === 'stats') renderStats();
+    if (name === 'list') renderList();
+    if (name === 'settings') renderSettings();
+    if (!opts.keepScroll) window.scrollTo(0, 0);
+  }
+
+  /* --------------------------------------------------------------- inicio */
+  function setRing(barId, pctId, pct) {
+    var C = 2 * Math.PI * 42;
+    var bar = $(barId);
+    bar.setAttribute('stroke-dasharray', (C * pct / 100).toFixed(1) + ' ' + C.toFixed(1));
+    // con linecap redondo, un 0% dibujaría un punto suelto
+    bar.style.strokeLinecap = pct > 0.5 ? 'round' : 'butt';
+    $(pctId).textContent = Math.round(pct) + '%';
+  }
+
+  function renderHome() {
+    var dom = idsDominadas().length;
+    setRing('ringBar', 'ringPct', dom / Q.length * 100);
+
+    var ok = 0, ko = 0;
+    Object.keys(S.stats).forEach(function (k) { ok += S.stats[k].ok; ko += S.stats[k].ko; });
+    $('kOk').textContent = ok;
+    $('kKo').textContent = ko;
+    $('kPct').textContent = (ok + ko) ? Math.round(ok / (ok + ko) * 100) + '%' : '—';
+    $('heroSub').textContent = Q.length + ' preguntas · ' + dom + ' dominadas';
+
+    var nf = idsFalladas().length, nm = S.marcadas.length, nn = idsNuevas().length;
+    $('nFail').textContent = nf;
+    $('nMark').textContent = nm;
+    $('nNew').textContent = nn;
+    $('mFail').disabled = nf === 0;
+    $('mMark').disabled = nm === 0;
+    $('mNew').disabled = nn === 0;
+
+    $('testSub').textContent = S.cfg.test + ' preguntas al azar, con corrección';
+    $('examSub').textContent = S.cfg.examN + ' preguntas · ' + S.cfg.examMin + ' min · sin ayudas';
+
+    var r = S.run;
+    var canResume = r && r.ids && r.i < r.ids.length;
+    $('mResume').classList.toggle('hidden', !canResume);
+    if (canResume) {
+      $('resumeSub').textContent = r.title + ' · pregunta ' + (r.i + 1) + ' de ' + r.ids.length;
+    }
+
+    var list = $('temaList');
+    list.innerHTML = '';
+    TEMAS.forEach(function (t) {
+      var ids = Q.filter(function (q) { return q.tema === t; });
+      var okN = ids.filter(function (q) { var s = S.stats[q.id]; return s && s.last === 'ok'; }).length;
+      var pct = Math.round(okN / ids.length * 100);
+      var b = document.createElement('button');
+      b.className = 'tema-row';
+      b.innerHTML =
+        '<span class="tema-main"><b></b><span class="tema-meter"><i style="width:' + pct + '%"></i></span></span>' +
+        '<span class="tema-pct">' + okN + '/' + ids.length + '</span>' +
+        '<span class="chev" aria-hidden="true">›</span>';
+      b.querySelector('b').textContent = t;
+      b.onclick = function () { startRun('tema', t); };
+      list.appendChild(b);
+    });
+  }
+
+  /* --------------------------------------------------------------- runner */
+  var run = null;
+  var timerInt = null;
+
+  function startRun(mode, arg) {
+    var ids, title, limitMs = 0, feedback = true;
+
+    if (mode === 'estudio') {
+      ids = Q.map(function (q) { return q.id; });
+      if (S.cfg.shuffleQs) ids = shuffle(ids);
+      title = 'Estudio · 200';
+    } else if (mode === 'test') {
+      ids = shuffle(Q.map(function (q) { return q.id; })).slice(0, S.cfg.test);
+      title = 'Test rápido';
+    } else if (mode === 'examen') {
+      ids = shuffle(Q.map(function (q) { return q.id; })).slice(0, S.cfg.examN);
+      title = 'Simulacro';
+      limitMs = S.cfg.examMin * 60000;
+      feedback = false;
+    } else if (mode === 'falladas') {
+      ids = shuffle(idsFalladas());
+      title = 'Falladas';
+    } else if (mode === 'marcadas') {
+      ids = S.marcadas.slice().filter(function (id) { return byId[id]; });
+      title = 'Marcadas';
+    } else if (mode === 'nuevas') {
+      ids = idsNuevas();
+      title = 'Sin responder';
+    } else if (mode === 'tema') {
+      ids = Q.filter(function (q) { return q.tema === arg; }).map(function (q) { return q.id; });
+      if (S.cfg.shuffleQs) ids = shuffle(ids);
+      title = arg;
+    } else if (mode === 'una') {
+      ids = [arg];
+      title = 'Pregunta ' + arg;
+    }
+
+    if (!ids || !ids.length) { toast('No hay preguntas para este modo'); return; }
+
+    run = {
+      mode: mode, title: title, ids: ids, i: 0, answers: {}, orders: {},
+      feedback: feedback, limitMs: limitMs, startedAt: Date.now(), elapsed: 0
+    };
+    S.run = run; save();
+    startTimer();
+    renderQuestion();
+    show('quiz');
+  }
+
+  function resumeRun() {
+    if (!S.run || !S.run.ids) return;
+    run = S.run;
+    run.startedAt = Date.now();
+    startTimer();
+    renderQuestion();
+    show('quiz');
+  }
+
+  function startTimer() {
+    clearInterval(timerInt);
+    if (!run || run.mode !== 'examen') return;
+    timerInt = setInterval(function () {
+      var left = run.limitMs - (run.elapsed + (Date.now() - run.startedAt));
+      var el = $('timer');
+      el.textContent = fmtTime(left);
+      el.classList.toggle('low', left < 60000);
+      if (left <= 0) { clearInterval(timerInt); toast('Se acabó el tiempo'); finish(); }
+    }, 250);
+  }
+
+  function currentQ() { return byId[run.ids[run.i]]; }
+
+  function orderFor(q) {
+    if (!S.cfg.shuffleOpts) return [0, 1, 2, 3];
+    if (!run.orders[q.id]) run.orders[q.id] = shuffle([0, 1, 2, 3]);
+    return run.orders[q.id];
+  }
+
+  function renderQuestion() {
+    var q = currentQ();
+    var answered = run.answers[q.id];
+    var order = orderFor(q);
+
+    $('qProgress').style.width = ((run.i) / run.ids.length * 100) + '%';
+    $('qNum').textContent = 'Nº ' + q.id;
+    $('qTema').textContent = q.tema;
+    $('qText').textContent = q.pregunta;
+    $('title').textContent = run.title + ' · ' + (run.i + 1) + '/' + run.ids.length;
+
+    $('btnMark').setAttribute('aria-pressed', S.marcadas.indexOf(q.id) >= 0 ? 'true' : 'false');
+    $('btnMark').textContent = S.marcadas.indexOf(q.id) >= 0 ? '★' : '☆';
+
+    var box = $('qOptions');
+    box.innerHTML = '';
+    order.forEach(function (origIdx, pos) {
+      var b = document.createElement('button');
+      b.className = 'option';
+      b.type = 'button';
+      b.innerHTML = '<span class="letter">' + LETTERS[pos] + '</span><span class="txt"></span>' +
+                    '<span class="mark"></span>';
+      b.querySelector('.txt').textContent = q.opciones[origIdx];
+      b.dataset.orig = origIdx;
+
+      if (answered !== undefined) {
+        if (run.feedback) {
+          b.disabled = true;
+          if (origIdx === q.correcta) {
+            b.classList.add('correct');
+            b.querySelector('.mark').textContent = '✓';
+          } else if (origIdx === answered) {
+            b.classList.add('wrong');
+            b.querySelector('.mark').textContent = '✗';
+          } else {
+            b.classList.add('dim');
+          }
+        } else if (origIdx === answered) {
+          b.classList.add('picked');
+        }
+      }
+      b.onclick = function () { answer(origIdx); };
+      box.appendChild(b);
+    });
+
+    var fb = $('qFeedback');
+    if (answered !== undefined && run.feedback) {
+      var right = answered === q.correcta;
+      fb.className = 'feedback ' + (right ? 'ok' : 'ko');
+      fb.textContent = right
+        ? '✓ Correcto'
+        : '✗ Incorrecto · la respuesta es ' + LETTERS[order.indexOf(q.correcta)] + ') ' + q.opciones[q.correcta];
+    } else {
+      fb.className = 'feedback hidden';
+      fb.textContent = '';
+    }
+
+    var last = run.i === run.ids.length - 1;
+    $('btnNext').textContent = last ? 'Finalizar' : 'Siguiente';
+    $('btnPrev').disabled = run.i === 0;
+    $('btnNext').disabled = run.feedback && answered === undefined && !last;
+  }
+
+  function answer(origIdx) {
+    var q = currentQ();
+    if (run.answers[q.id] !== undefined && run.feedback) return; // ya corregida
+    var first = run.answers[q.id] === undefined;
+    run.answers[q.id] = origIdx;
+
+    if (run.feedback && first) {
+      var s = stat(q.id);
+      if (origIdx === q.correcta) { s.ok++; s.last = 'ok'; }
+      else {
+        s.ko++; s.last = 'ko';
+        if (S.cfg.vibrate && navigator.vibrate) navigator.vibrate(120);
+      }
+    }
+    save();
+    renderQuestion();
+
+    if (run.feedback && origIdx === q.correcta && S.cfg.auto) {
+      setTimeout(function () { if (run && run.answers[q.id] !== undefined) next(); }, 700);
+    }
+  }
+
+  function next() {
+    if (run.i >= run.ids.length - 1) { finish(); return; }
+    run.i++; save(); renderQuestion(); window.scrollTo(0, 0);
+  }
+  function prev() {
+    if (run.i === 0) return;
+    run.i--; save(); renderQuestion(); window.scrollTo(0, 0);
+  }
+
+  function finish() {
+    clearInterval(timerInt);
+    var elapsed = run.elapsed + (Date.now() - run.startedAt);
+
+    // En modo examen la corrección se aplica al terminar.
+    if (!run.feedback) {
+      run.ids.forEach(function (id) {
+        var a = run.answers[id];
+        if (a === undefined) return;
+        var s = stat(id);
+        if (a === byId[id].correcta) { s.ok++; s.last = 'ok'; } else { s.ko++; s.last = 'ko'; }
+      });
+    }
+
+    var ok = 0, ko = 0, blank = 0;
+    run.ids.forEach(function (id) {
+      var a = run.answers[id];
+      if (a === undefined) blank++;
+      else if (a === byId[id].correcta) ok++;
+      else ko++;
+    });
+
+    S.history.unshift({ ts: Date.now(), mode: run.title, total: run.ids.length, ok: ok, ms: elapsed });
+    S.history = S.history.slice(0, 25);
+
+    var finished = run;
+    S.run = null; save();
+    renderResult(finished, ok, ko, blank, elapsed);
+    run = null;
+    show('result');
+  }
+
+  /* ----------------------------------------------------------- resultado */
+  function renderResult(r, ok, ko, blank, ms) {
+    var pct = Math.round(ok / r.ids.length * 100);
+    var big = $('rBig');
+    big.textContent = pct + '%';
+    big.className = 'big ' + (pct >= S.cfg.pass ? 'pass' : 'fail');
+
+    $('rVerdict').textContent = pct >= S.cfg.pass
+      ? (pct === 100 ? '¡Pleno! Todas correctas' : 'Superado')
+      : 'No superado';
+    $('rDetail').textContent = ok + ' aciertos · ' + ko + ' fallos' +
+      (blank ? ' · ' + blank + ' en blanco' : '') + ' · ' + fmtTime(ms);
+
+    var fails = r.ids.filter(function (id) { return r.answers[id] !== byId[id].correcta; });
+    $('rRetryFail').classList.toggle('hidden', fails.length === 0);
+    $('rRetrySub').textContent = fails.length + ' pregunta' + (fails.length === 1 ? '' : 's') + ' por repasar';
+    $('rRetryFail').onclick = function () {
+      run = {
+        mode: 'repaso', title: 'Repaso de fallos', ids: fails, i: 0, answers: {}, orders: {},
+        feedback: true, limitMs: 0, startedAt: Date.now(), elapsed: 0
+      };
+      S.run = run; save(); renderQuestion(); show('quiz');
+    };
+    $('rRepeat').onclick = function () { startRun(r.mode === 'repaso' ? 'test' : r.mode, r.title); };
+
+    $('rReviewTitle').textContent = fails.length ? 'Revisión de los fallos' : 'Revisión';
+    var box = $('rReview');
+    box.innerHTML = '';
+    var toShow = fails.length ? fails : r.ids;
+    toShow.forEach(function (id) {
+      var q = byId[id];
+      var a = r.answers[id];
+      var right = a === q.correcta;
+      var d = document.createElement('details');
+      d.className = 'review-item' + (right ? ' ok-item' : '');
+      var sum = document.createElement('summary');
+      sum.innerHTML = '<span class="n">' + q.id + '</span><span class="s"></span>';
+      sum.querySelector('.s').textContent = q.pregunta;
+      var body = document.createElement('div');
+      body.className = 'review-body';
+      var html = '<p class="lbl">Respuesta correcta</p><p class="ans-ok"></p>';
+      if (a === undefined) html += '<p class="lbl">Tu respuesta</p><p>Sin responder</p>';
+      else if (!right) html += '<p class="lbl">Tu respuesta</p><p class="ans-ko"></p>';
+      body.innerHTML = html;
+      body.querySelector('.ans-ok').textContent = LETTERS[q.correcta] + ') ' + q.opciones[q.correcta];
+      if (!right && a !== undefined) body.querySelector('.ans-ko').textContent = LETTERS[a] + ') ' + q.opciones[a];
+      d.appendChild(sum); d.appendChild(body);
+      box.appendChild(d);
+    });
+  }
+
+  /* ------------------------------------------------------------- listado */
+  var listFilter = 'todas';
+  var listQuery = '';
+
+  function renderListFilters() {
+    var box = $('listFilters');
+    if (box.childElementCount) return;
+    var opts = [
+      ['todas', 'Todas'], ['falladas', 'Falladas'], ['marcadas', 'Marcadas'],
+      ['nuevas', 'Sin responder'], ['dominadas', 'Dominadas']
+    ].concat(TEMAS.map(function (t) { return ['tema:' + t, t]; }));
+    opts.forEach(function (o) {
+      var b = document.createElement('button');
+      b.className = 'filter';
+      b.textContent = o[1];
+      b.dataset.f = o[0];
+      b.setAttribute('aria-pressed', o[0] === listFilter ? 'true' : 'false');
+      b.onclick = function () {
+        listFilter = o[0];
+        box.querySelectorAll('.filter').forEach(function (x) {
+          x.setAttribute('aria-pressed', x.dataset.f === listFilter ? 'true' : 'false');
+        });
+        renderList();
+      };
+      box.appendChild(b);
+    });
+  }
+
+  function renderList() {
+    renderListFilters();
+    var qn = norm(listQuery.trim());
+    var items = Q.filter(function (q) {
+      var s = S.stats[q.id];
+      if (listFilter === 'falladas' && !(s && s.last === 'ko')) return false;
+      if (listFilter === 'dominadas' && !(s && s.last === 'ok')) return false;
+      if (listFilter === 'nuevas' && s) return false;
+      if (listFilter === 'marcadas' && S.marcadas.indexOf(q.id) < 0) return false;
+      if (listFilter.indexOf('tema:') === 0 && q.tema !== listFilter.slice(5)) return false;
+      if (qn) {
+        var hay = norm(q.pregunta + ' ' + q.opciones.join(' ') + ' ' + q.id);
+        if (hay.indexOf(qn) < 0) return false;
+      }
+      return true;
+    });
+
+    $('listCount').textContent = items.length + ' de ' + Q.length;
+
+    var box = $('qList');
+    box.innerHTML = '';
+    if (!items.length) {
+      box.innerHTML = '<div class="empty"><span class="emo">🔍</span>Sin resultados</div>';
+      return;
+    }
+    items.slice(0, 300).forEach(function (q) {
+      var s = S.stats[q.id];
+      var b = document.createElement('button');
+      b.className = 'qlist-item';
+      var cls = s ? (s.last === 'ok' ? 'ok' : 'ko') : '';
+      b.innerHTML = '<span class="dot ' + cls + '"></span><span class="n">' + q.id + '</span><span class="t"></span>';
+      b.querySelector('.t').textContent = q.pregunta;
+      b.onclick = function () { startRun('una', q.id); };
+      box.appendChild(b);
+    });
+  }
+
+  /* ------------------------------------------------------------ progreso */
+  function renderStats() {
+    var dom = idsDominadas().length;
+    setRing('ringBar2', 'ringPct2', dom / Q.length * 100);
+
+    var seen = Object.keys(S.stats).length;
+    var ok = 0, ko = 0;
+    Object.keys(S.stats).forEach(function (k) { ok += S.stats[k].ok; ko += S.stats[k].ko; });
+
+    $('sSeen').textContent = seen;
+    $('sOk').textContent = dom;
+    $('sKo').textContent = idsFalladas().length;
+    $('statHead').textContent = seen ? dom + ' de ' + Q.length + ' dominadas' : 'Aún sin datos';
+    $('statSub').textContent = (ok + ko)
+      ? 'Has respondido ' + (ok + ko) + ' veces, con un ' + Math.round(ok / (ok + ko) * 100) + '% de acierto'
+      : 'Empieza un test para ver tu progreso';
+
+    var box = $('statTemas');
+    box.innerHTML = '';
+    TEMAS.map(function (t) {
+      var ids = Q.filter(function (q) { return q.tema === t; });
+      var okN = ids.filter(function (q) { var s = S.stats[q.id]; return s && s.last === 'ok'; }).length;
+      return { t: t, n: ids.length, ok: okN, pct: okN / ids.length };
+    }).sort(function (a, b) { return a.pct - b.pct; }).forEach(function (r) {
+      var el = document.createElement('div');
+      el.className = 'tema-row';
+      el.innerHTML =
+        '<span class="tema-main"><b></b><span class="tema-meter"><i style="width:' +
+        Math.round(r.pct * 100) + '%"></i></span></span>' +
+        '<span class="tema-pct">' + r.ok + '/' + r.n + '</span>';
+      el.querySelector('b').textContent = r.t;
+      box.appendChild(el);
+    });
+
+    var h = $('history');
+    h.innerHTML = '';
+    if (!S.history.length) {
+      h.innerHTML = '<div class="empty"><span class="emo">📭</span>Todavía no has terminado ningún test</div>';
+      return;
+    }
+    S.history.forEach(function (e) {
+      var pct = Math.round(e.ok / e.total * 100);
+      var d = document.createElement('div');
+      d.className = 'review-item' + (pct >= S.cfg.pass ? ' ok-item' : '');
+      d.innerHTML = '<div style="padding:12px 14px;display:flex;gap:10px;align-items:center">' +
+        '<b style="font-size:15px;min-width:46px;font-variant-numeric:tabular-nums">' + pct + '%</b>' +
+        '<span style="flex:1;min-width:0"><b style="font-size:14px;display:block"></b>' +
+        '<span style="font-size:12.5px;color:var(--text-muted)">' + fmtDate(e.ts) + ' · ' +
+        e.ok + '/' + e.total + ' · ' + fmtTime(e.ms) + '</span></span></div>';
+      d.querySelector('span b').textContent = e.mode;
+      h.appendChild(d);
+    });
+  }
+
+  /* ------------------------------------------------------------- ajustes */
+  function applyTheme() {
+    var t = S.cfg.theme;
+    if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
+  }
+
+  function renderSettings() {
+    $('segTheme').querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.theme === S.cfg.theme ? 'true' : 'false');
+    });
+    [['swShuffleOpts', 'shuffleOpts'], ['swShuffleQs', 'shuffleQs'],
+     ['swAuto', 'auto'], ['swVibrate', 'vibrate']].forEach(function (p) {
+      $(p[0]).setAttribute('aria-checked', S.cfg[p[1]] ? 'true' : 'false');
+    });
+    $('numTest').textContent = S.cfg.test;
+    $('numExamN').textContent = S.cfg.examN;
+    $('numExamMin').textContent = S.cfg.examMin;
+    $('numPass').textContent = S.cfg.pass;
+    $('verLine').textContent = 'Versión ' + VERSION + ' · ' + Q.length + ' preguntas';
+  }
+
+  var LIMITS = { test: [5, 100], examN: [10, 200], examMin: [5, 180], pass: [30, 100] };
+
+  /* -------------------------------------------------------------- eventos */
+  function bind() {
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.onclick = function () { show(t.dataset.view); };
+    });
+
+    document.querySelectorAll('.mode[data-mode]').forEach(function (m) {
+      m.onclick = function () { startRun(m.dataset.mode); };
+    });
+    $('mResume').onclick = resumeRun;
+
+    $('btnNext').onclick = next;
+    $('btnPrev').onclick = prev;
+
+    $('btnBack').onclick = function () {
+      if (view === 'quiz') {
+        if (run && run.mode === 'examen') {
+          confirmDlg('¿Salir del simulacro?', 'Se guardará para poder continuar más tarde.', leaveQuiz);
+        } else leaveQuiz();
+      } else show('home');
+    };
+
+    function leaveQuiz() {
+      clearInterval(timerInt);
+      if (run) { run.elapsed += Date.now() - run.startedAt; S.run = run; save(); }
+      run = null;
+      show('home');
+    }
+
+    $('btnMark').onclick = function () {
+      if (!run) return;
+      var id = currentQ().id;
+      var i = S.marcadas.indexOf(id);
+      if (i < 0) { S.marcadas.push(id); toast('Pregunta marcada'); }
+      else { S.marcadas.splice(i, 1); toast('Marca quitada'); }
+      save(); renderQuestion();
+    };
+
+    $('btnTheme').onclick = function () {
+      var order = ['auto', 'light', 'dark'];
+      S.cfg.theme = order[(order.indexOf(S.cfg.theme) + 1) % 3];
+      applyTheme(); save();
+      toast({ auto: 'Tema del sistema', light: 'Tema claro', dark: 'Tema oscuro' }[S.cfg.theme]);
+      if (view === 'settings') renderSettings();
+    };
+
+    $('qSearch').oninput = function (e) { listQuery = e.target.value; renderList(); };
+
+    $('segTheme').querySelectorAll('button').forEach(function (b) {
+      b.onclick = function () { S.cfg.theme = b.dataset.theme; applyTheme(); save(); renderSettings(); };
+    });
+
+    [['swShuffleOpts', 'shuffleOpts'], ['swShuffleQs', 'shuffleQs'],
+     ['swAuto', 'auto'], ['swVibrate', 'vibrate']].forEach(function (p) {
+      $(p[0]).onclick = function () { S.cfg[p[1]] = !S.cfg[p[1]]; save(); renderSettings(); };
+    });
+
+    document.querySelectorAll('[data-num]').forEach(function (b) {
+      b.onclick = function () {
+        var k = b.dataset.num, lim = LIMITS[k];
+        var v = S.cfg[k] + Number(b.dataset.delta);
+        S.cfg[k] = Math.min(lim[1], Math.max(lim[0], v));
+        save(); renderSettings();
+      };
+    });
+
+    $('btnExport').onclick = function () {
+      var blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'bateria-cve-progreso.json';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      toast('Progreso exportado');
+    };
+
+    $('btnImport').onclick = function () { $('fileImport').click(); };
+    $('fileImport').onchange = function (e) {
+      var f = e.target.files[0];
+      if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () {
+        try {
+          var d = JSON.parse(fr.result);
+          if (!d || typeof d !== 'object' || !d.stats) throw new Error('formato');
+          S.stats = d.stats || {};
+          S.marcadas = Array.isArray(d.marcadas) ? d.marcadas : [];
+          S.history = Array.isArray(d.history) ? d.history : [];
+          if (d.cfg) Object.keys(S.cfg).forEach(function (k) {
+            if (d.cfg[k] !== undefined) S.cfg[k] = d.cfg[k];
+          });
+          S.run = d.run || null;
+          save(); applyTheme(); renderSettings();
+          toast('Progreso restaurado');
+        } catch (err) { toast('Archivo no válido'); }
+      };
+      fr.readAsText(f);
+      e.target.value = '';
+    };
+
+    $('btnReset').onclick = function () {
+      confirmDlg('¿Borrar todo el progreso?', 'Se perderán aciertos, fallos, marcadas e historial. No se puede deshacer.',
+        function () {
+          S.stats = {}; S.marcadas = []; S.history = []; S.run = null;
+          save(); renderSettings(); toast('Progreso borrado');
+        });
+    };
+
+    // Teclado (cómodo en portátil)
+    document.addEventListener('keydown', function (e) {
+      if (view !== 'quiz' || !run) return;
+      if (e.target.tagName === 'INPUT') return;
+      var k = e.key.toLowerCase();
+      var idx = LETTERS.indexOf(k);
+      if (idx < 0 && k >= '1' && k <= '4') idx = Number(k) - 1;
+      if (idx >= 0) {
+        var btn = $('qOptions').children[idx];
+        if (btn && !btn.disabled) btn.click();
+        e.preventDefault();
+      } else if (k === 'enter' || k === 'arrowright') {
+        if (!$('btnNext').disabled) next();
+      } else if (k === 'arrowleft') prev();
+    });
+
+    // Deslizar entre preguntas
+    var tx = 0, ty = 0;
+    var quiz = $('v-quiz');
+    quiz.addEventListener('touchstart', function (e) {
+      tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY;
+    }, { passive: true });
+    quiz.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - tx;
+      var dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) < 70 || Math.abs(dy) > 60) return;
+      if (dx < 0 && !$('btnNext').disabled) next();
+      if (dx > 0) prev();
+    }, { passive: true });
+
+    // Sombra de la cabecera al bajar
+    window.addEventListener('scroll', function () {
+      $('topbar').classList.toggle('is-stuck', window.scrollY > 4);
+    }, { passive: true });
+
+    // Guardar el tiempo del simulacro si se cierra la pestaña
+    window.addEventListener('pagehide', function () {
+      if (run) { run.elapsed += Date.now() - run.startedAt; run.startedAt = Date.now(); S.run = run; }
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignorado */ }
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (!run || run.mode !== 'examen') return;
+      if (document.hidden) {
+        run.elapsed += Date.now() - run.startedAt;
+        clearInterval(timerInt);
+      } else {
+        run.startedAt = Date.now();
+        startTimer();
+      }
+    });
+  }
+
+  /* ----------------------------------------------------------------- init */
+  applyTheme();
+  bind();
+  show('home');
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* sin modo offline */ });
+    });
+  }
+})();
+</script>
+</body>
+</html>
