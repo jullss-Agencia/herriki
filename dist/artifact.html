@@ -1875,7 +1875,10 @@ footer.credits {
   bind();
   show('home');
 
-  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  // Solo la build autónoma (index.html) trae manifest y service worker al lado.
+  if ('serviceWorker' in navigator &&
+      location.protocol.indexOf('http') === 0 &&
+      document.querySelector('link[rel="manifest"]')) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').catch(function () { /* sin modo offline */ });
     });
